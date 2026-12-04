@@ -2,20 +2,21 @@ name: Kelty Kirk
 legal_name: Kelty Church of Scotland
 charity_number: SC011004
 address:
-- Oakfield Street
-- Kelty
-- Fife KY4 0DA
+  - Oakfield Street
+  - Kelty
+  - Fife KY4 0DA
 postal_address:
-- 2-4 Station Road
-- Kelty
-- Fife KY4 0BN
+  - 2-4 Station Road
+  - Kelty
+  - Fife KY4 0BN
 email: hello@keltykirk.org.uk
+repository: https://github.com/KeltyKirk/kelty-kirk-website
 contacts:
-- name: minister
-  address: minister@keltykirk.org.uk
-- name: safeguarding
-  address: safeguarding@keltykirk.org.uk
-- name: guild
-  address: guild@keltykirk.org.uk
-- name: privacy
-  address: privacy@keltykirk.org.uk
+  - name: minister
+    address: minister@keltykirk.org.uk
+  - name: safeguarding
+    address: safeguarding@keltykirk.org.uk
+  - name: guild
+    address: guild@keltykirk.org.uk
+  - name: privacy
+    address: privacy@keltykirk.org.uk
