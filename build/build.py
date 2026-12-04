@@ -241,13 +241,6 @@ def longdate(d):
     return "%s %d %s" % (d.strftime("%A"), d.day, d.strftime("%B"))
 
 
-# The This week details were written into the page by hand until
-# content/this-week.yml existed, and that page last gave them as updated on
-# this date. Without it, the commit that created the file would count as
-# the last change to details it only copied.
-WEEK_BEFORE_CONTENT_FILE = datetime.date(2026, 9, 2)
-
-
 def last_changed(path):
     """The date the values in a content file last changed, so the "Updated"
     line cannot be forgotten or claim a later date than the edit. Commits that
@@ -278,8 +271,7 @@ def last_changed(path):
         for (sha, day), newer, older in zip(history, values, values[1:]):
             if newer != older:
                 return datetime.date.fromisoformat(day)
-        return WEEK_BEFORE_CONTENT_FILE if path == "this-week.yml" else \
-            datetime.date.fromisoformat(history[-1][1])
+        return datetime.date.fromisoformat(history[-1][1])
     except (OSError, subprocess.CalledProcessError):
         return TODAY
 
