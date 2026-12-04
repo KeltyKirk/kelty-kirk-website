@@ -1,0 +1,26 @@
+welcome: Welcome to our church! You are warmly invited to come along and join us for worship and fellowship.
+photo: content/media/Kelty-kirk.webp
+photo_description: "Kelty Kirk: the stone church with its round window and spire, and inside, the sanctuary with its red carpet, pulpit and cross."
+blocks:
+- _block: questions
+  heading: What to expect on a Sunday
+  lede: At the door, the welcome team will greet you and hand you an Order of Service.
+  items:
+  - heading: What happens in the service
+    to_confirm: false
+    body: |
+      The service itself consists of:
+
+      - Hymns (usually with organ accompaniment)
+      - Prayers
+      - Bible readings
+      - Sermon
+  - heading: How long it lasts
+    to_confirm: false
+    body: |
+      About an hour. Please join us for fellowship over tea and coffee afterwards.
+  - heading: Access and parking
+    to_confirm: false
+    body: |
+      Parking and step-free access are covered under [Access and parking](access-and-parking.html).
+description: Sunday worship at 11am every week at Oakfield Street, Kelty. Everyone is welcome.

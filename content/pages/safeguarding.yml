@@ -1,0 +1,24 @@
+title: Safeguarding
+intro: Every Church of Scotland congregation has a Safeguarding Coordinator and displays the Church’s Safeguarding Policy Statement.
+blocks:
+- _block: text
+  heading: The Church of Scotland Safeguarding Policy Statement
+  to_confirm: false
+  body: |
+    **Ensuring a Safe Church for All**
+
+    The Church of Scotland has a deep concern for the wholeness and wellbeing of each individual. Through its Congregations, working together with the Safeguarding Service and statutory agencies, the Church seeks to safeguard the welfare of all people who come into contact with the Church and its services.
+
+    The Gospel proclaims that it’s the responsibility of everyone within the fellowship of the Church to prevent harm, be it physical, sexual or emotional, and we will always seek to reduce risk.
+
+    The Church’s commitment to safeguarding reminds us that God cares passionately about the welfare and wellbeing of all people.
+- _block: text
+  heading: Safeguarding Coordinator
+  to_confirm: false
+  body: |
+    Mrs Catherine Ann Ness
+
+    [{{contact.safeguarding}}](mailto:{{contact.safeguarding}})
+listed_under: footer
+position: 1
+description: Safeguarding at Kelty Kirk, including the Church of Scotland Safeguarding Policy Statement and who to contact.

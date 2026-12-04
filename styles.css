@@ -1,0 +1,2039 @@
+/* Space Grotesk is served from this repository rather than a font CDN, so that
+   visiting the site does not disclose a visitor's IP address to a third party.
+   One variable file per subset covers every weight used. */
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Kelty Kirk
+   Colour and typeface are isolated in the custom properties below so either can
+   be changed without touching layout. */
+
+:root {
+  color-scheme: light;
+
+  --ink:      #14181C;
+  --muted:    #4C5257;
+  --ground:   #FBFBF9;
+  --wash:     #E7ECF2;
+  --accent:   #133A5E;
+  --accent-ink: #FFFFFF;
+  --rule:     #C9CDD2;
+
+  --font: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Body text sits well above the usual 16px: the congregation skews older and
+     the site must stay readable at arm's length on a phone. */
+  --step-0: clamp(1.125rem, 0.35vw + 1.05rem, 1.3125rem);
+  --step-1: clamp(1.3rem, 0.6vw + 1.15rem, 1.6rem);
+  --step-2: clamp(1.6rem, 1.2vw + 1.3rem, 2.1rem);
+  --step-3: clamp(2.1rem, 3vw + 1.3rem, 3.6rem);
+  --step-4: clamp(2.8rem, 8vw + 1rem, 7.5rem);
+
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --measure: 38rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.65;
+}
+
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+img { max-width: 100%; }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 1rem 1.25rem;
+  z-index: 10;
+}
+.skip:focus { left: 0; }
+/* The skip link moves focus here; the outline is for the link, not the page. */
+main:focus { outline: none; }
+
+/* ---------------------------------------------------------------- masthead */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+
+.wordmark {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.masthead nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+.masthead nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 3px solid transparent;
+}
+.masthead nav a:hover { border-bottom-color: var(--rule); }
+.masthead nav a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- home hero */
+
+.hero { background: var(--wash); }
+
+.hero__text { padding: clamp(2.5rem, 6vw, 4rem) var(--gutter); }
+
+.hero__name {
+  font-size: var(--step-4);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+
+.hero__service {
+  font-size: var(--step-3);
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: -0.025em;
+  margin: 1.25rem 0 0;
+  line-height: 1.15;
+}
+
+.hero__addr { color: var(--muted); margin: 0.75rem 0 0; }
+.hero__cta { margin: 2rem 0 0; }
+
+/* welcome sits under giant name, drop one type step */
+.hero .welcome {
+  font-size: var(--step-1);
+  max-width: 26rem;
+  margin: 1.75rem 0 0;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1rem;
+  margin: 2rem 0 0;
+}
+
+.hero__img {
+  display: block;
+  width: 100%;
+  height: clamp(14rem, 40vw, 26rem);
+  object-fit: cover;
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+  }
+  .hero__text { padding-right: clamp(2rem, 4vw, 3rem); }
+  .hero__img { height: 100%; min-height: 30rem; }
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--step-1);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 1rem 2rem;
+  min-height: 3.5rem;
+  border-radius: 999px; /* pill shape reads as a CTA, not a square card edge */
+}
+.button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* quieter second button, inset shadow avoids layout shift vs .button;
+   it must follow .button, which it overrides at equal specificity */
+.button--ghost {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+.button--ghost:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------------------------------------------------------------- home body */
+
+.split {
+  padding: clamp(2rem, 4vw, 3rem) var(--gutter) clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 56rem) {
+  .split {
+    /* Full width, same edges as the rest of the page: a shelf under the hero
+       rather than a narrow card floating beside it. */
+    align-items: start;
+    padding-top: clamp(1.75rem, 3vw, 2.5rem);
+    /* pulled up less than the hero's own bottom padding, so the buttons
+       keep clear air above the shelf instead of touching it */
+    margin-top: calc(-1 * clamp(1.25rem, 3vw, 2rem));
+    background: var(--ground); /* one solid shelf, no gaps for the wash to show through */
+    box-shadow: 0 12px 28px -18px rgba(20, 24, 28, 0.35);
+  }
+}
+
+.welcome {
+  font-size: var(--step-2);
+  line-height: 1.45;
+  max-width: var(--measure);
+}
+
+.week {
+  border: 3px solid var(--accent);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Two columns wide enough to hold "Calendar preview" as its own panel; when
+   there is nothing to preview, .week__coming is not rendered at all and
+   .week__main is the only grid item, so it fills the whole box. Equal halves
+   with a wide gap keep the panel from crowding the service details. */
+@media (min-width: 48rem) {
+  .week:has(.week__coming) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 clamp(2.5rem, 6vw, 5rem);
+  }
+}
+
+.week__label {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.week__date {
+  font-size: var(--step-2);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0.4rem 0 0;
+  line-height: 1.1;
+}
+
+.week__time {
+  font-size: var(--step-1);
+  font-weight: 400;
+  color: var(--accent);
+  margin-left: 0.5rem;
+}
+
+.week__joint {
+  font-size: var(--step-0);
+  font-weight: 500;
+  color: var(--accent);
+  margin: 0.6rem 0 0;
+}
+
+.week__where {
+  font-size: var(--step-0);
+  color: var(--muted);
+  margin: 0.6rem 0 0;
+}
+.week__where strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: var(--step-1);
+  margin-bottom: 0.05rem;
+}
+
+.week__updated {
+  font-size: 1rem;
+  color: var(--muted);
+  margin: 1rem 0 0;
+}
+
+/* Its own panel, clearly separate from the service details beside it: a wash
+   background, a rule or gap as the divider, and a heading in the same style
+   as a section heading elsewhere on the site, not the muted eyebrow style. */
+.week__coming {
+  background: var(--wash);
+  margin: 1.5rem calc(-1 * clamp(1.5rem, 3vw, 2.25rem)) calc(-1 * clamp(1.5rem, 3vw, 2.25rem));
+  padding: 1.5rem clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 3px solid var(--rule);
+}
+
+@media (min-width: 48rem) {
+  /* Stretches to fill the row and butts against the box's own edges, with the
+     grid gap standing in for the divider instead of the phone's rule. */
+  .week__coming {
+    margin: calc(-1 * clamp(1.5rem, 3vw, 2.25rem));
+    margin-left: 0;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 0;
+  }
+}
+
+.week__sub {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.week__list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.week__more { margin: 0.9rem 0 0; }
+
+/* ---------------------------------------------------------- page headers */
+
+.band { background: var(--wash); }
+
+.band__inner { padding: clamp(2.5rem, 6vw, 4rem) var(--gutter); }
+
+.band h1 {
+  font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0;
+  max-width: 22ch;
+}
+
+.eyebrow {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 0.9rem;
+}
+
+/* Where a page sits under a section: Home › About us › What we believe. */
+.crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  padding: 0;
+  margin: 0 0 0.9rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.crumbs li + li::before {
+  content: "›";
+  content: "›" / "";
+  margin: 0 0.5rem;
+}
+
+.crumbs a { padding: 0.35rem 0; }
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: var(--measure);
+  margin: 1.25rem 0 0;
+}
+
+/* Points a creed or confession's reader to the notes on its source and
+   copyright, which come after the whole text. */
+.band__note {
+  border-left: 3px solid var(--accent);
+  padding: 0.15rem 0 0.15rem 1rem;
+  max-width: var(--measure);
+  margin: 1.5rem 0 0;
+}
+
+.band__note a { white-space: nowrap; }
+
+.band__note--key { margin-top: 0.75rem; }
+
+/* The words an old edition's editor added, in square brackets. */
+.ed { color: var(--muted); }
+
+.ed__src { font-style: italic; }
+
+/* A statement the Church has since distanced itself from. */
+.set-aside {
+  background: var(--wash);
+  padding: 0 0.25em;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.band .set-aside { background: var(--ground); }
+
+/* The bold brackets and the number mark a passage as well as the shading
+   does, so it does not rest on colour alone. */
+.set-aside__mark { font-weight: 700; color: var(--accent); }
+
+.set-aside__note { font-size: 1rem; margin-left: 0.1em; scroll-margin-top: 6rem; }
+
+.set-aside__note a { display: inline-block; min-width: 1.5em; padding: 0 0.2em; text-align: center; font-weight: 700; }
+
+.notes { padding-left: 1.5rem; margin: 0; }
+.notes li { margin-bottom: 0.75rem; scroll-margin-top: 6rem; }
+.notes li:target { background: var(--wash); outline: 0.4rem solid var(--wash); box-shadow: -0.4rem 0 0 0 var(--accent); }
+.notes__back { white-space: nowrap; }
+
+/* ---------------------------------------------------------------- rows */
+
+.stack { padding: 0 var(--gutter); }
+
+.row {
+  border-top: 1px solid var(--rule);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.row h2 {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.row__body { max-width: var(--measure); }
+
+.row--todo .row__body > p { color: var(--muted); }
+
+@media (min-width: 56rem) {
+  .row {
+    grid-template-columns: 20rem 1fr;
+    gap: 2.75rem;
+    align-items: baseline;
+  }
+}
+
+.stack > .row:first-child { border-top: 0; }
+.stack:last-of-type { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+
+.todo {
+  display: inline-block;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+/* ------------------------------------------------------ notice, photo, button */
+
+/* Same weight as the This week box: a notice is the one thing on the page a
+   visitor must not miss, and it is always placed first. */
+.notice {
+  border: 3px solid var(--accent);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  margin: clamp(1.75rem, 3.5vw, 2.5rem) 0;
+  max-width: 34rem;
+}
+
+.notice__label {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0;
+}
+
+.notice h2 {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0.4rem 0 0;
+}
+
+.notice__body { color: var(--muted); margin-top: 0.6rem; }
+
+.stack > .notice + .row { border-top: 0; }
+
+.row--photo { margin: 0; }
+.row--photo img { display: block; width: 100%; height: auto; max-width: 52rem; }
+.row--photo figcaption { font-size: 1.0625rem; color: var(--muted); line-height: 1.5; }
+
+/* On wide screens the caption takes the heading column, so the photo lines
+   up with the text of the sections around it. */
+@media (min-width: 56rem) {
+  .row--photo { align-items: end; }
+  .row--photo figcaption { grid-row: 1; grid-column: 1; }
+  .row--photo img { grid-row: 1; grid-column: 2; }
+}
+
+.stack > .row--photo:first-child { border-top: 0; }
+
+/* Belongs to the section above it, so it sits in that section's text column
+   with no rule of its own. */
+.button-row { margin: 0; padding: 0 0 clamp(1.75rem, 3.5vw, 2.5rem); }
+
+@media (min-width: 56rem) {
+  .button-row { padding-left: calc(20rem + 2.75rem); }
+}
+
+.links { border-top: 1px solid var(--rule); padding: clamp(1.75rem, 3.5vw, 2.5rem) 0 0; }
+.stack > .links:first-child { border-top: 0; }
+.links h2 {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+.links .cards { padding-top: 1.25rem; }
+.links:not(:has(h2)) .cards { padding-top: 0; }
+.links + .row { margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+
+/* ---------------------------------------------------------------- map */
+
+/* The map is a placeholder until the visitor presses the button, so the box
+   holds its height either way and the page does not jump when it loads. */
+.map {
+  margin: 0.35rem 0 0;
+  border: 1px solid var(--rule);
+  background: var(--wash);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+}
+
+.map__caption { margin: 0; }
+
+.map__note {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 30rem;
+}
+
+.map__link { margin: 0; }
+
+.map__load {
+  font: inherit;
+  font-size: var(--step-0);
+  font-weight: 700;
+  color: var(--accent);
+  background: transparent;
+  box-shadow: inset 0 0 0 3px var(--accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.75rem;
+  min-height: 3rem;
+  cursor: pointer;
+}
+
+.map__load:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Replaces the button in the same box, so it inherits the padded surround. */
+.map__frame {
+  width: 100%;
+  height: clamp(16rem, 45vw, 24rem);
+  border: 1px solid var(--rule);
+  justify-self: stretch;
+}
+
+.map__full { padding: 0.5rem 1.25rem; }
+
+/* The map filling the whole window, over everything else on the page. */
+.map--full {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  margin: 0;
+  border: 0;
+  grid-template-rows: auto 1fr auto auto;
+}
+
+.map--full .map__frame { height: 100%; }
+
+.map-open { overflow: hidden; }
+
+/* ---------------------------------------------------------------- calendar */
+
+.calendar__body h2 {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 2.5rem 0 1rem;
+}
+.calendar__body h2:first-child { margin-top: 0; }
+
+/* The rule goes between days, not between the things on one day, so each
+   day reads as one group under its date; the adjacent-sibling combinator
+   keeps it off the first day, which already sits right under the group's
+   own heading. */
+.calendar__day + .calendar__day {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.calendar__body h3 {
+  font-size: var(--step-0);
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.calendar__list, .calendar__weekly {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.calendar__weekly { gap: 0.9rem; }
+.calendar__weekly li {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.75rem;
+}
+.calendar__weekly li:first-child { border-top: 0; padding-top: 0; }
+
+/* Bold and accent colour mark the time, but the time text itself and its
+   position at the start of the line carry the meaning, not the colour alone. */
+.calendar__time { font-weight: 700; color: var(--accent); }
+
+.calendar__note { display: block; font-size: 1rem; color: var(--ink); margin-top: 0.25rem; }
+
+/* One event in the List view: the time and its status in a column of their
+   own, what and where beside it, and the kind's colour down the left edge,
+   matching the event blocks on the month grid. On a phone the time sits on
+   its own line above. */
+.calendar__entry {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.15rem 1.25rem;
+  padding: 0.15rem 0 0.2rem 0.85rem;
+  border-left: 3px solid var(--k);
+}
+.calendar__entry.cal__ev--unconfirmed { border-left-style: dashed; }
+.calendar__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.3rem;
+  align-content: start;
+}
+.calendar__when .kind__icon { margin-right: 0; align-self: center; }
+.calendar__when .calendar__time { color: var(--k); }
+.calendar__when .status {
+  flex-basis: 100%;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.calendar__title { display: block; }
+.calendar__where { display: block; }
+.calendar__map { margin-left: 0.4em; font-weight: 600; white-space: nowrap; }
+.calendar__what .calendar__about:first-of-type { margin-top: 0.5rem; }
+@media (max-width: 39.9375rem) {
+  .calendar__entry { grid-template-columns: 1fr; }
+  .calendar__when .status { flex-basis: auto; }
+}
+.calendar__count { font-weight: 400; color: var(--muted); }
+
+.calendar__empty { color: var(--muted); }
+
+.calendar__links { margin-top: 1.5rem; }
+
+/* One collapsible month or section in the List view. Native <details>, so it
+   needs no script to open, close or be read out as a toggle. */
+.calendar__group {
+  border-top: 1px solid var(--rule);
+  padding: 1rem 0;
+}
+.calendar__group:first-of-type { border-top: 0; padding-top: 0; }
+/* display: flex on a <summary> drops the browser's own disclosure triangle,
+   so a chevron is redrawn by hand here rather than left with no indicator
+   that the row opens and closes. */
+.calendar__group summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: var(--step-0);
+  padding: 0.4rem 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  list-style: none;
+}
+.calendar__group summary::-webkit-details-marker { display: none; }
+.calendar__group summary::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  flex-shrink: 0;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+.calendar__group[open] summary::before { transform: rotate(45deg); margin-top: -0.2em; }
+.calendar__group summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.calendar__group[open] summary { margin-bottom: 0.75rem; }
+
+/* ---------------------------------------------------------------- cards */
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: clamp(2rem, 4vw, 3rem) 0 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+.cards a {
+  display: block;
+  height: 100%;
+  border: 2px solid var(--ink);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  text-decoration: none;
+  color: var(--ink);
+}
+.cards a:hover { background: var(--wash); }
+
+.cards__title {
+  display: block;
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+  color: var(--accent);
+}
+
+.cards__blurb { display: block; color: var(--muted); }
+
+/* A card with no blurb: the same box as its neighbours, with an arrow after
+   the title that moves on hover and focus. */
+.cards a.cards__bare .cards__title { margin: 0; }
+/* A single link bar above the section cards, for the one page a visitor
+   most needs to find. */
+.strip {
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  background: var(--wash);
+  border-left: 6px solid var(--accent);
+  padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1.25rem, 3vw, 2rem);
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.strip a {
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.35rem 0;
+}
+
+.strip a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.cards__arrow {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+.cards a:hover .cards__arrow,
+.cards a:focus-visible .cards__arrow { transform: translateX(0.25em); }
+@media (prefers-reduced-motion: reduce) {
+  .cards__arrow { transition: none; }
+}
+
+/* ------------------------------------------------------------------ index */
+
+/* A list of links down the side on wider screens, and chosen from a
+   drop-down on a phone, where a side column would crowd whatever it sits
+   beside. Shared by the photo gallery's album list and a long page's chapter
+   list (.albums and .chapters below), so a change here reaches both. */
+.index h2 {
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+}
+.index ul { list-style: none; margin: 0; padding: 0; }
+.index li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.index li:first-child { border-top: 1px solid var(--rule); }
+.index a { display: flex; gap: 0.5rem; }
+.index__meta { color: var(--muted); font-size: 1rem; }
+/* A muted, fixed-width column so titles of different lengths still line up;
+   the space between it and the title is a real character, not just a gap,
+   so the two read together as one name ("1. Of the Holy Scripture") rather
+   than as a separately announced number. */
+.index__num {
+  flex: 0 0 auto;
+  min-width: 2.1rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.index__title { flex: 1 1 auto; }
+.index a[aria-current="location"] .index__title { color: var(--accent); font-weight: 700; }
+.index--js ul { display: none; }
+.index--js .index__pick { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-weight: 500; }
+.index__pick select {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--rule);
+  background: var(--ground);
+  color: var(--ink);
+  /* A flex item's default min-width is its content's own width, which for a
+     <select> is its longest option; a long chapter title would otherwise
+     hold the drop-down (and the page) open past the screen's edge. */
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* A sticky list taller than the window would hold its lower links, and the
+   keyboard focus on them, out of sight until the whole page had scrolled
+   past. Capped to the window and scrolling on its own instead, so every link
+   can be reached and the browser keeps a focused link in view. The inline
+   padding keeps focus outlines clear of the scroll box's clipped edge. */
+@media (min-width: 48rem) {
+  .index {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    max-height: calc(100vh - 3rem);
+    max-height: calc(100dvh - 3rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 0.375rem 0.375rem;
+    margin: 0 -0.375rem;
+  }
+  .index--js ul { display: block; }
+  .index--js .index__pick { display: none; }
+}
+
+/* ---------------------------------------------------------------- gallery */
+
+/* Every photo is cropped to the same shape so each grid lines up. */
+.albums {
+  display: grid;
+  gap: 0 3rem;
+  padding: clamp(2rem, 4vw, 3rem) 0 0;
+}
+
+@media (min-width: 48rem) {
+  .albums:not(.albums--single) { grid-template-columns: 13rem 1fr; }
+}
+
+.album { padding-top: 2rem; scroll-margin-top: 1rem; }
+.album:first-child { padding-top: 0; }
+.index + .albums__body .album:first-child { padding-top: 2rem; }
+@media (min-width: 48rem) {
+  .index + .albums__body .album:first-child { padding-top: 0; }
+}
+.album h2 {
+  font-size: var(--step-2);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 0.4rem;
+}
+.album__intro { color: var(--muted); margin: 0; }
+
+.gallery {
+  list-style: none;
+  margin: 0;
+  padding: 1.25rem 0 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 36rem) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 80rem) {
+  .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+.albums--single .gallery { padding-top: 0; }
+@media (min-width: 56rem) {
+  .albums--single .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+
+.gallery figure { margin: 0; }
+.gallery a { display: block; }
+.gallery a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--wash);
+}
+.gallery figcaption {
+  font-size: 1.0625rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 0.6rem;
+}
+
+/* ------------------------------------------------------------ chapter list */
+
+.chapters {
+  display: grid;
+  gap: 0 3rem;
+  padding: clamp(2rem, 4vw, 3rem) 0 0;
+}
+/* A grid item's automatic minimum width is its content's own, unshrinkable
+   width; the drop-down's longest option would otherwise hold this column
+   (and so the page) open past the screen's edge. */
+.chapters > * { min-width: 0; }
+
+@media (min-width: 48rem) {
+  .chapters { grid-template-columns: 17rem 1fr; }
+}
+
+.index__body > .row:first-child { border-top: 0; }
+
+/* A chapter's own heading already repeats its number and title from the list
+   beside it, so the row keeps to one column here rather than the usual
+   heading-and-body pair: the body text keeps a full, comfortable measure
+   instead of losing width to a column that would only say the same thing
+   twice. */
+@media (min-width: 56rem) {
+  .index__body .row { grid-template-columns: 1fr; gap: 0.75rem; align-items: normal; }
+}
+
+/* Lands a jot below the top of the viewport rather than flush against it,
+   and gives the jump a landing spot a screen reader can move focus to. */
+.row h2[id] { scroll-margin-top: 1rem; }
+
+/* The viewer fills the screen with one photo, its caption and the controls
+   to step through the rest of its album. */
+.viewer {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: #111;
+  color: #fff;
+}
+.viewer::backdrop { background: rgba(0, 0, 0, 0.9); }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer figure {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.viewer img { max-width: 100%; min-height: 0; flex: 0 1 auto; object-fit: contain; }
+.viewer figcaption { text-align: center; max-width: var(--measure); }
+.viewer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0.75rem 1rem 1.25rem;
+}
+.viewer__bar button {
+  font: inherit;
+  font-size: 1.0625rem;
+  padding: 0.55rem 1.1rem;
+  background: #fff;
+  color: #111;
+  border: 0;
+  cursor: pointer;
+}
+.viewer__bar button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.viewer__pos { min-width: 4.5rem; text-align: center; }
+
+.gallery__empty { margin: 0; padding: clamp(2rem, 4vw, 3rem) 0 0; color: var(--muted); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------- home: what to expect */
+
+/* Sits directly above the footer and balances the hero's wash band at the top
+   of the page, so the home page closes on the same colour it opened with. */
+.expect {
+  background: var(--wash);
+  margin-top: clamp(1rem, 3vw, 2rem);
+}
+
+.expect__inner {
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
+}
+
+.expect__h {
+  font-size: var(--step-2);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+  max-width: 20ch;
+}
+
+.expect__lede {
+  color: var(--muted);
+  max-width: var(--measure);
+  margin: 0.9rem 0 0;
+}
+
+.expect__list {
+  --expect-gap: clamp(1.5rem, 3vw, 2rem);
+  list-style: none;
+  margin: clamp(2rem, 4vw, 2.75rem) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--expect-gap);
+}
+
+/* Direct children only: the nested bullet list inside an item must not pick
+   up the rule that separates one item from the next. */
+.expect__list > li {
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+}
+
+/* On the home page, "How long it lasts" is a coda to the answer above it rather than a new
+   question, so it runs on without a rule of its own, at every width. */
+.expect--home .expect__list > li:nth-child(2) {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Two columns rather than three: these are answers in sentences, and a third
+   column squeezed the measure below comfortable reading width.
+
+   Multi-column, not a two-track grid: the answers are very different lengths,
+   and a grid row is as tall as its tallest cell, so "What happens in the
+   service" left a column of dead space beside the one-line answers. Columns
+   let the items pack by height instead. The trade is reading order, which
+   becomes down the first column and then down the second, and these are
+   independent answers, so nothing depends on reading them across. */
+@media (min-width: 48rem) {
+  .expect__list {
+    display: block;
+    columns: 2;
+    column-gap: var(--expect-gap);
+    /* Items carry their own trailing gap (below), including the last one in
+       each column, so pull the band's closing space back by the same amount. */
+    margin-bottom: calc(-1 * var(--expect-gap));
+  }
+  /* Padding, not a margin: a margin next to a column break is liable to be
+     dropped, and the gap here has to survive the break. Nothing paints on the
+     bottom edge of an item, so the extra depth at a column's foot is unseen. */
+  .expect__list > li {
+    break-inside: avoid;
+    padding-bottom: var(--expect-gap);
+  }
+  /* Force the break rather than leaving it to the balancer. Left to itself it
+     starts the second column on the coda above at several widths, and a column
+     headed by the one item with no rule reads as a mistake. Breaking here keeps
+     the coda under the answer it belongs to, and starts the second column on a
+     question. */
+  .expect--home .expect__list > li:nth-child(3) { break-before: column; }
+}
+
+.expect__list h3 {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--accent);
+  margin: 0 0 0.6rem;
+}
+
+.expect__list p {
+  margin: 0;
+  color: var(--muted);
+  max-width: var(--measure);
+}
+
+.expect__bullets {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  max-width: var(--measure);
+}
+
+.expect__bullets li { margin-bottom: 0.25rem; }
+.expect__bullets li:last-child { margin-bottom: 0; }
+
+/* The paragraph above the list introduces it, so the usual gap between a
+   paragraph and what follows would read as a break rather than a lead-in. */
+.expect__list p + .expect__bullets { margin-top: 0.4rem; }
+
+.expect__list .todo { margin-bottom: 0.7rem; }
+
+/* The footer's own top rule would double up against the wash band's edge
+   when the band closes the page. The footer is not <main>'s child, so the
+   test is made from <body>. */
+body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
+
+/* ---------------------------------------------------------------- footer */
+
+.footer {
+  border-top: 2px solid var(--ink);
+  margin: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 0;
+  padding: clamp(2rem, 4vw, 2.75rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+  display: grid;
+  gap: 2rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+@media (min-width: 48rem) {
+  .footer { grid-template-columns: 1fr auto; }
+  .footer__right { text-align: right; }
+}
+
+.footer address { font-style: normal; }
+
+.footer__links {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .footer__links { justify-content: flex-end; }
+}
+
+.footer .todo { margin-bottom: 0; }
+
+/* ---------------------------------------------------------------- print */
+
+/* A visitor printing a page, most likely the calendar, needs the words on
+   paper, not the site's chrome or an interactive map placeholder. */
+@media print {
+  .skip, .masthead nav, .map__load, .map__note { display: none; }
+  * { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+  a { color: #000; text-decoration: underline; }
+}
+
+.calendar__intro { max-width: var(--measure); margin: 0; padding: clamp(1.75rem, 3.5vw, 2.5rem) 0 0; }
+
+/* ---------------------------------------------------------------- month calendar */
+
+/* Hidden until the script decides there is a Month and a List to switch
+   between; with no JS every view below is simply shown at once. */
+.cal__switch {
+  display: flex;
+  gap: 0.75rem;
+  border-top: 1px solid var(--rule);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) 0 0;
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+.stack:has(> .cal__switch:first-child) > .cal__switch { border-top: 0; }
+.stack:has(> .cal__switch:first-child[hidden]) > .cal { border-top: 0; padding-top: 0; }
+
+.cal { border-top: 1px solid var(--rule); padding-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+
+.cal__switchbtn, .cal__navbtn {
+  font: inherit;
+  font-size: var(--step-0);
+  font-weight: 700;
+  color: var(--accent);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.cal__switchbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.cal__navbtn:disabled { opacity: 0.4; cursor: default; }
+
+/* Built by the script: Previous, the month heading, then Next. Wraps on a
+   narrow phone rather than forcing three controls onto one line; the heading
+   takes the focus when a button at either end becomes disabled. */
+.cal__nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.cal__navlabel {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+/* On a phone the month's name takes its own line above the three buttons,
+   rather than wrapping between them. */
+@media (max-width: 39.9375rem) {
+  .cal__navlabel { order: -1; flex: 0 0 100%; }
+}
+
+.cal__month + .cal__month {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--rule);
+}
+.cal__month h2 {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+.cal--paged .cal__month h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Fixed layout so seven equal columns never force a horizontal scroll on a
+   narrow phone. */
+.cal__grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.cal__grid th, .cal__grid td {
+  border: 1px solid var(--rule);
+  vertical-align: top;
+  padding: 0.3rem;
+}
+.cal__grid th {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0.5rem 0.3rem;
+  text-align: center;
+}
+.cal__grid th abbr { text-decoration: none; }
+.cal__pad { background: var(--wash); }
+
+/* Today's number sits in a filled accent disc, which reads at a glance on
+   a phone's dot view as well as on the full grid. */
+.cal__daynum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9em;
+  height: 1.9em;
+  margin: -0.15rem 0 0 -0.15rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.cal__today { box-shadow: inset 0 0 0 2px var(--accent); }
+.cal__today .cal__daynum { background: var(--accent); color: var(--accent-ink); }
+.cal__grid td { position: relative; }
+.cal__past .cal__daynum { color: var(--muted); }
+
+.cal__events {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+/* Each event is a small block with its kind's colour down the left edge, so
+   a month reads by kind at a glance (Sundays' worship, the weekday groups)
+   before any word is read. The icon and its name still say the kind, so the
+   colour is never the only sign. A date whose usual time is not yet
+   confirmed has a dashed edge instead of a solid one. */
+.cal__ev, .calendar__entry { --k: var(--accent); }
+.cal__ev--worship  { --k: var(--kind-worship); }
+.cal__ev--group    { --k: var(--kind-group); }
+.cal__ev--social   { --k: var(--kind-social); }
+.cal__ev--activity { --k: var(--kind-activity); }
+.cal__ev--special  { --k: var(--kind-special); }
+.cal__ev {
+  position: relative;
+  font-size: 1rem;
+  line-height: 1.3;
+  padding: 0.2rem 0.3rem 0.25rem 0.45rem;
+  border-left: 3px solid var(--k);
+  background: color-mix(in srgb, var(--k) 6%, var(--ground));
+  border-radius: 0 0.2rem 0.2rem 0;
+}
+.cal__ev--unconfirmed { border-left-style: dashed; }
+.cal__evtime {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--k);
+}
+.cal__evtime .kind__icon { margin-right: 0; }
+/* Titles wrap onto as many lines as they need, so nothing is cut off with
+   an ellipsis; the cell grows to fit. */
+.cal__evtitle {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cal__evnote {
+  display: block;
+  font-size: 1rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* The tick beside a confirmed date's time; the word goes with it for a
+   screen reader and in the List view. */
+.status__icon {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  vertical-align: -0.2em;
+  color: var(--accent);
+}
+.status { display: inline-flex; align-items: center; gap: 0.2em; }
+
+/* An event with an About it line: its title is a button, dotted underlined
+   as a sign there is more, which opens the About it card beside the event.
+   The script places the card to the right or left of the event, or under it,
+   and sets data-side so the tail points back at the event; without that the
+   card simply hangs under the event, leftwards in the last three columns. */
+.cal__evbtn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cal__evbtn .cal__evtitle {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.cal__evbtn:hover .cal__evtitle,
+.cal__ev--open .cal__evbtn .cal__evtitle { text-decoration-style: solid; }
+.cal__evbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cal__ev--open { background: color-mix(in srgb, var(--k) 14%, var(--ground)); }
+
+.cal__card {
+  --head: color-mix(in srgb, var(--k) 9%, var(--ground));
+  --tail: 1.1rem;
+  position: absolute;
+  left: -3px;
+  top: calc(100% + 12px);
+  z-index: 20;
+  width: min(20rem, calc(100vw - 2rem));
+  background: var(--ground);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgb(20 24 28 / 0.08), 0 14px 32px -12px rgb(20 24 28 / 0.35);
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 400;
+  text-align: left;
+  animation: cal-card-in 0.16s ease-out;
+}
+.cal__card[hidden] { display: none; }
+/* The scrolling box inside the card, so a long fuller view scrolls under a
+   header that stays put, without clipping the tail outside the card. */
+.cal__cardinner {
+  max-height: calc(100vh - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+.cal__card--full { width: min(27rem, calc(100vw - 2rem)); }
+.cal__card:focus { outline: none; }
+.cal__grid td:nth-child(n+5) .cal__card { left: auto; right: -0.3rem; }
+.cal__grid td:nth-child(n+5) .cal__card:not([data-side]) { --tail: calc(100% - 1.4rem); }
+
+/* The tail: a small square turned on its corner, half tucked under the card,
+   in the colour of whichever part of the card it touches. */
+.cal__card::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--head);
+  border: 1px solid var(--rule);
+  border-right: 0;
+  border-bottom: 0;
+  left: var(--tail);
+  top: -7px;
+  margin-left: -6px;
+  transform: rotate(45deg);
+}
+.cal__card[data-side="above"]::before { top: auto; bottom: -7px; transform: rotate(225deg); }
+.cal__card[data-tail-on="body"]::before { background: var(--ground); }
+.cal__card[data-side="right"]::before,
+.cal__card[data-side="left"]::before { top: var(--tail); margin: -6px 0 0; }
+.cal__card[data-side="right"]::before { left: -7px; transform: rotate(-45deg); }
+.cal__card[data-side="left"]::before { left: auto; right: -7px; transform: rotate(135deg); }
+
+/* The header carries the kind: its colour down the left edge, like the event
+   on the grid, and its icon and name, so the colour is never the only sign.
+   A date not yet confirmed has a dashed edge here too. */
+.cal__cardhead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 3.25rem 0.75rem 1rem;
+  background: var(--head);
+  border-bottom: 1px solid var(--rule);
+  border-left: 5px solid var(--k);
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+.cal__ev--unconfirmed .cal__cardhead { border-left-style: dashed; }
+.cal__cardhead p, .cal__cardbody p { margin: 0; }
+.cal__cardkind {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  color: var(--k);
+}
+.cal__cardkind .kind__icon { margin: 0; color: var(--k); }
+.cal__cardtitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.cal__cardnote { font-size: 1rem; color: var(--muted); }
+.cal__cardclose {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cal__cardclose svg { width: 1.1rem; height: 1.1rem; }
+.cal__cardclose:hover { background: color-mix(in srgb, var(--k) 14%, transparent); }
+.cal__cardclose:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+.cal__cardbody {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem 1rem 0.9rem;
+  max-width: var(--measure);
+}
+.cal__cardtime { font-weight: 700; }
+.cal__cardtime .calendar__time { color: var(--accent); }
+.cal__cardstatus { font-size: 1rem; color: var(--muted); }
+
+/* The location tag: a pin, the place, and a map link at the end. */
+.cal__cardplace {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  font-size: 1rem;
+}
+.cal__cardpin { width: 1.05em; height: 1.05em; flex-shrink: 0; align-self: center; color: var(--k); }
+.cal__cardplacetext { display: inline-flex; flex-wrap: wrap; gap: 0 0.4em; }
+.cal__cardplacetext span { color: var(--muted); }
+.cal__cardplacetext strong { font-weight: 600; }
+.cal__cardplace a { font-weight: 600; white-space: nowrap; }
+
+/* More about this: a full-width button at the foot of the card, its name
+   and a line saying what is inside, with a chevron that turns when open. */
+.cal__cardmorebtn {
+  appearance: none;
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  min-height: 44px;
+  margin: 0.35rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.4rem;
+  background: var(--ground);
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  list-style: none;
+}
+.cal__cardmorebtn::-webkit-details-marker { display: none; }
+.cal__cardmorebtn:hover { background: var(--wash); }
+.cal__cardmorebtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cal__cardmorebtn[aria-expanded="true"],
+.cal__listmore[open] > .cal__cardmorebtn { background: var(--accent); color: var(--accent-ink); }
+.cal__cardmorename {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.cal__cardmorepeek { font-size: 1rem; line-height: 1.35; opacity: 0.9; }
+.cal__cardchev { width: 1.2rem; height: 1.2rem; flex-shrink: 0; transition: transform 0.15s ease-out; }
+.cal__cardmorebtn[aria-expanded="true"] .cal__cardchev,
+.cal__listmore[open] .cal__cardchev { transform: rotate(180deg); }
+
+/* The fuller view: date and time, the description, the facts, the sheets
+   to download, then where it is. */
+.cal__cardmore {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+.cal__cardmore[hidden] { display: none; }
+.cal__cardmore p { margin: 0; }
+.cal__fulldesc { max-width: var(--measure); }
+.cal__fullhead {
+  margin: 0.4rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+.cal__fullfacts { display: grid; gap: 0.35rem; margin: 0; }
+.cal__fullfacts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem; }
+.cal__fullfacts dt { font-weight: 700; }
+.cal__fullfacts dd { margin: 0; }
+.cal__fullfiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.cal__fullfiles a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.cal__fullfiles a:hover { border-color: var(--accent); background: var(--wash); }
+.cal__carddoc { grid-row: span 2; width: 1.5rem; height: 1.5rem; color: var(--accent); }
+.cal__filename { font-weight: 600; text-decoration: underline; text-underline-offset: 0.15em; color: var(--accent); }
+.cal__filesize { font-size: 1rem; color: var(--muted); }
+.cal__fullwhere { display: flex; gap: 0.5rem; align-items: flex-start; }
+.cal__fullwhere .cal__cardpin { margin-top: 0.2em; }
+.cal__fullmap a { font-weight: 600; }
+.cal__fulldates { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.cal__fulldate--this { font-weight: 700; }
+.cal__fulltag {
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* In the List view the same fuller view sits under the entry. */
+.cal__listmore { margin-top: 0.6rem; max-width: 30rem; }
+.calendar__group .cal__listmore > summary {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.85rem;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+}
+.calendar__group .cal__listmore > summary::before { content: none; }
+.cal__listmore .cal__cardmore { padding: 0.8rem 0 0.2rem; border-top: 0; }
+.calendar__entry .cal__cardpin { color: var(--k); }
+
+/* With no script the card shows on hover and focus, and has nothing to close. */
+.cal:not(.cal--paged) .cal__ev:hover > .cal__card,
+.cal:not(.cal--paged) .cal__ev:focus-within > .cal__card { display: block; }
+.cal:not(.cal--paged) .cal__cardclose { display: none; }
+
+@keyframes cal-card-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+@keyframes cal-sheet-in {
+  from { transform: translateY(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cal__card { animation: none !important; }
+  .cal__cardchev { transition: none; }
+}
+@media (prefers-contrast: more) {
+  .cal__card { --head: var(--ground); border: 2px solid var(--ink); box-shadow: none; }
+  .cal__cardhead { border-bottom: 2px solid var(--ink); }
+  .cal__card::before { border-color: var(--ink); border-width: 2px; }
+  .cal__cardnote, .cal__cardwhere, .cal__cardstatus { color: var(--ink); }
+}
+@media (forced-colors: active) {
+  .cal__card, .cal__cardhead { border-color: CanvasText; }
+  .cal__card::before { display: none; }
+}
+@media print {
+  .cal__card { display: none !important; }
+}
+
+/* Narrow phones show a dot count instead of the titles, so a small cell stays
+   readable at a glance. When the List view holds a page for that day the
+   dots are a link to it (cal__daylink, hidden except on a narrow phone) and
+   the full event list is dropped rather than merely hidden, so a screen
+   reader meets the link once instead of the link and the list both; a day
+   the list has no page for keeps the full list, visually hidden but still
+   there for a screen reader, same as on a wide screen. */
+.cal__count {
+  display: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.cal__daylink {
+  display: none;
+  color: inherit;
+  text-decoration: none;
+}
+.cal__daylink:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 39.9375rem) {
+  .cal__events {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .cal__events--linked { display: none; }
+  /* A day with no page in the list keeps its events in the cell for a
+     screen reader; when keyboard focus reaches one of its buttons the list
+     opens as a panel over the grid, so focus is never on something unseen. */
+  .cal__events:focus-within {
+    top: 100%;
+    left: -1px;
+    z-index: 6;
+    width: min(16rem, 80vw);
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    padding: 0.5rem;
+    background: var(--ground);
+    border: 1px solid var(--rule);
+    box-shadow: 0 6px 14px -6px rgb(20 24 28 / 0.3);
+  }
+  .cal__grid td:nth-child(n+4) .cal__events:focus-within { left: auto; right: -1px; }
+  /* On a narrow phone the card is a sheet along the foot of the screen, not
+     a box beside an event too small to see. */
+  .cal__card,
+  .cal__grid td:nth-child(n+5) .cal__card {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    z-index: 30;
+    width: auto;
+    border-width: 1px 0 0;
+    border-radius: 0.9rem 0.9rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -10px 30px -8px rgb(20 24 28 / 0.35);
+    animation-name: cal-sheet-in;
+    animation-duration: 0.2s;
+  }
+  .cal__card::before { display: none; }
+  .cal__cardinner { max-height: 75vh; max-height: 75dvh; }
+  .cal__cardhead { border-radius: 0.9rem 0.9rem 0 0; padding-top: 1.1rem; }
+  /* More about this turns the sheet into the whole screen, still with its
+     header and Close button at the top. */
+  .cal__card.cal__card--full { top: 0; width: auto; border-radius: 0; border-width: 0; }
+  .cal__card--full .cal__cardinner { height: 100%; max-height: none; }
+  .cal__card--full .cal__cardhead { border-radius: 0; }
+  .cal__card--full .cal__cardhead::before { display: none; }
+  .cal__cardhead::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: 50%;
+    width: 2.5rem;
+    height: 4px;
+    margin-left: -1.25rem;
+    border-radius: 999px;
+    background: var(--rule);
+  }
+  .cal__count { display: block; margin-top: 0.2rem; }
+  .cal__daylink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0 -0.3rem;
+    padding: 0.2rem 0.3rem;
+  }
+}
+
+/* ---------------------------------------------------------------- kinds */
+
+/* Distinct colours for the five activity kinds, each dark enough to meet
+   WCAG non-text contrast (3:1) and text contrast (4.5:1) on the site's
+   near-white ground, and chosen to sit alongside the navy accent rather than
+   compete with it. Only the small icon carries the colour, so the text beside
+   it stays plain. The icon's shape, its accessible name and the key say the
+   same thing, so colour is never the only way to tell kinds apart. */
+:root {
+  --kind-worship:  #4B3B78;
+  --kind-group:    #1B6B6B;
+  --kind-social:   #8A4B2C;
+  --kind-activity: #2E6B3E;
+  --kind-special:  #7A2E44;
+}
+
+.kind__icon {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  margin-right: 0.3em;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.kind__icon.kind--worship  { color: var(--kind-worship); }
+.kind__icon.kind--group    { color: var(--kind-group); }
+.kind__icon.kind--social   { color: var(--kind-social); }
+.kind__icon.kind--activity { color: var(--kind-activity); }
+.kind__icon.kind--special  { color: var(--kind-special); }
+
+.calendar__about { font-size: 1rem; color: var(--ink); margin-top: 0.35rem; max-width: var(--measure); }
+
+/* The key under the month grids, once, naming only the kinds shown there. No
+   rule above it: the grid's own cell borders already close off the months,
+   so a second line right underneath just doubled up. */
+.cal__key {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 1rem;
+}
+.cal__key li { display: flex; align-items: center; }
+.cal__key .kind__icon, .cal__key .status__icon { margin-right: 0.4em; }
+.cal__keydash {
+  width: 0;
+  height: 1.1em;
+  margin: 0 0.55em 0 0.3em;
+  border-left: 3px dashed var(--muted);
+}
+
+@media print {
+  .cal__switch, .cal__nav { box-shadow: none; }
+}
+
+/* ---------------------------------------------------------------- form fields */
+
+.field { display: grid; gap: 0.35rem; margin: 0 0 1rem; }
+fieldset.field legend { padding: 0; margin-bottom: 0.35rem; }
+.field__opt { color: var(--muted); }
+.field input, .field select, .field textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--ground);
+  border: 2px solid var(--muted);
+  border-radius: 0;
+  padding: 0.6rem 0.75rem;
+  min-height: 3rem;
+  width: 100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus,
+.check input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.check { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.3rem 0; min-height: 44px; }
+.check input { width: 1.4rem; height: 1.4rem; margin: 0.15rem 0 0; flex-shrink: 0; accent-color: var(--accent); }
+.check span { color: var(--muted); }
+.check .check__text { color: var(--ink); }
+
+/* ---------------------------------------------------------- next meeting */
+
+/* A group page's next meeting: one dated event, so a calendar-page tile in
+   the accent colour carries the date, with the sentence and the calendar
+   link beside it on a wash card. The tile is square-cornered like the rest
+   of the site and keeps its size on a phone so the day number stays large. */
+.next-meeting__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 1.75rem);
+  align-items: start;
+  background: var(--wash);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.next-meeting__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: clamp(5.25rem, 12vw, 6.5rem);
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.6rem 0.75rem 0.7rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.next-meeting__weekday,
+.next-meeting__month {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.next-meeting__weekday {
+  align-self: stretch;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.next-meeting__day {
+  font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin: 0.35rem 0 0.2rem;
+}
+
+.next-meeting__when {
+  font-size: var(--step-1);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.next-meeting__when strong { font-weight: 700; color: var(--accent); }
+
+.next-meeting__more {
+  color: var(--muted);
+  margin: 0.6rem 0 0;
+}
+
+.next-meeting__topic { margin: 0.6rem 0 0; }
+
+.next-meeting__topic strong { font-weight: 700; color: var(--ink); }
+
+.next-meeting__presenter { margin: 0.15rem 0 0; }
+
+.next-meeting__bio {
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+  max-width: var(--measure);
+}
+
+/* Once the sentence fits on two lines, the tile sits level with the whole text. */
+@media (min-width: 40rem) {
+  .next-meeting__card { align-items: center; }
+}
+
+@media print {
+  .next-meeting__card { background: none; padding: 0; }
+  .next-meeting__tile { border: 2px solid var(--ink); background: none; color: var(--ink); }
+}
+
+/* ------------------------------------------- what's on: build your own list */
+
+/* With no script the section is a closed disclosure holding the next four
+   weeks as text. Once the script runs it is one line and a button, which
+   opens the steps in a modal dialog: the whole screen on a phone, a panel
+   on a wider one, with the close button and the Back and Next buttons kept
+   in view while the step between them scrolls. */
+.pick__lead { margin: 0 0 1rem; }
+.pick__fold > .pick__lead { margin: 0; }
+.pick button.button { border: 0; cursor: pointer; font-family: inherit; }
+.pick button.button--ghost { box-shadow: inset 0 0 0 3px var(--accent); }
+.pick button.button:disabled { opacity: 0.5; cursor: not-allowed; }
+.pick button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pick [hidden] { display: none; }
+.pick__hint { color: var(--muted); margin: 0 0 0.75rem; }
+.pick__count { font-weight: 700; margin: 0 0 0.75rem; }
+.pick__text {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--wash);
+  border-left: 3px solid var(--accent);
+}
+
+.pick__dialog {
+  padding: 0;
+  border: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  flex-direction: column;
+  overflow: hidden;
+}
+.pick__dialog[open] { display: flex; }
+.pick__dialog::backdrop { background: rgba(20, 24, 28, 0.55); }
+@media (min-width: 48rem) {
+  .pick__dialog {
+    width: min(42rem, calc(100% - 4rem));
+    height: min(44rem, calc(100% - 4rem));
+    margin: auto;
+    box-shadow: 0 1rem 3rem rgba(20, 24, 28, 0.3);
+  }
+}
+html.pick-open { overflow: hidden; }
+
+.pick__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.pick__top h2 { margin: 0; font-size: var(--step-1); line-height: 1.2; }
+.pick__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--accent);
+  background: none;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.pick__x { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+.pick__body { flex: 1 1 auto; overflow-y: auto; padding: 1rem 1.25rem; margin: 0; }
+.pick__foot { border-top: 1px solid var(--rule); padding: 0.75rem 1.25rem 1rem; }
+
+.pick__steph { margin: 0 0 1rem; font-size: var(--step-1); line-height: 1.25; }
+.pick__steph:focus { outline: none; }
+.pick__steph:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pick__stepno { display: block; font-size: 1rem; font-weight: 500; color: var(--muted); margin-bottom: 0.2rem; }
+
+.pick__group { border: 0; margin: 0 0 1rem; padding: 0; }
+.pick__more { margin: 0.25rem 0 0.5rem 2rem; max-width: 22rem; }
+.pick__when { display: block; color: var(--muted); }
+.pick__kind { border: 0; margin: 0 0 1.25rem; padding: 0 0 0 0.85rem; border-left: 3px solid var(--k, var(--rule)); }
+.pick__kind > legend { display: flex; align-items: center; gap: 0.4rem; padding: 0; font-weight: 700; }
+.pick__all .check__text { font-weight: 500; }
+.pick__error { color: var(--ink); font-weight: 700; border-left: 4px solid var(--accent); padding: 0.25rem 0 0.25rem 0.75rem; margin: 0 0 1rem; }
+.pick__empty { font-weight: 700; margin: 0 0 1rem; }
+.pick__empty:focus { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.pick__status { font-weight: 700; margin: 0 0 0.6rem; }
+.pick__status:empty { display: none; }
+.pick__nav { display: flex; gap: 0.75rem; margin: 0; }
+.pick__nav [data-pick-next] { margin-left: auto; }
+.pick__buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
+.pick__dialog .button { font-size: var(--step-0); padding: 0.6rem 1.25rem; min-height: 44px; }
+
+@media print {
+  [data-pick-opener], .pick__dialog { display: none; }
+}
+
+/* ------------------------------------------- end what's on: build your own list */
+
+/* A pin marks a location in the List view. */
+.where-pin { width: 0.95em; height: 0.95em; vertical-align: -0.12em; margin-right: 0.25em; color: var(--k); }

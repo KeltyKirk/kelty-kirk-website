@@ -1,0 +1,17 @@
+title: Kelty Kirk Charity Shop
+intro: The Kelty Kirk Charity Shop is run by a team of volunteers, not all of them church members, and helps both the church and the community.
+blocks:
+- _block: text
+  heading: Where to find us
+  to_confirm: false
+  body: |
+    Main Street, Kelty, KY4 0AA
+- _block: text
+  heading: On Facebook
+  to_confirm: false
+  body: |
+    [Kelty Kirk Charity Shop on Facebook](https://www.facebook.com/p/Kelty-Kirk-Charity-Shop-61594964326879/)
+listed_under: community
+position: 2
+card: Our Charity Shop, run by volunteers for the church and the community.
+description: The Kelty Kirk Charity Shop on Main Street, Kelty, run by volunteers to help both the church and the community.

@@ -1,0 +1,40 @@
+title: The Apostles’ Creed
+intro: The Apostles’ Creed is a short statement of Christian belief that has been in use in the Western Church for well over a thousand years, and is said in the Church of Scotland at baptisms and on other occasions.
+blocks:
+- _block: text
+  heading: The Creed
+  to_confirm: false
+  body: |
+    I believe in God, the Father almighty,  
+    creator of heaven and earth.
+
+    I believe in Jesus Christ, God’s only Son, our Lord,  
+    who was conceived by the Holy Spirit,  
+    born of the Virgin Mary,  
+    suffered under Pontius Pilate,  
+    was crucified, died, and was buried;  
+    he descended to the dead.  
+    On the third day he rose again;  
+    he ascended into heaven,  
+    he is seated at the right hand of the Father,  
+    and he will come to judge the living and the dead.
+
+    I believe in the Holy Spirit,  
+    the holy catholic Church,  
+    the communion of saints,  
+    the forgiveness of sins,  
+    the resurrection of the body,  
+    and the life everlasting. Amen.
+- _block: text
+  heading: About this text
+  to_confirm: false
+  body: |
+    This is the modern ecumenical translation prepared by the English Language Liturgical Consultation (ELLC) and published in its collection Praying Together (1988). It is the version the Church of Scotland uses: it appears as number 628 in the Church Hymnary, fourth edition, and in the Church’s Book of Confessions.
+
+    The text is reproduced from [Praying Together on the ELLC website](https://www.englishtexts.org/the-apostles-creed), and checked against the Church of Scotland’s Book of Confessions.
+
+    English translations of The Apostles’ Creed, © 1998 English Language Liturgical Consultation (ELLC), and used by permission. [www.englishtexts.org](https://www.englishtexts.org)
+listed_under: what-we-believe
+position: 1
+card: The words of the Apostles’ Creed, one of the oldest summaries of the Christian faith.
+description: The full text of the Apostles’ Creed in the modern ecumenical wording used by the Church of Scotland.

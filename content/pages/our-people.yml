@@ -1,0 +1,27 @@
+parked: true
+title: Our people
+intro: ''
+blocks:
+- _block: text
+  heading: Minister
+  to_confirm: false
+  body: |
+    Rev. Peter Gerbrandy-Baird
+
+    [{{contact.minister}}](mailto:{{contact.minister}})
+- _block: text
+  heading: Session Clerk
+  to_confirm: false
+  body: |
+    Mrs Catherine Ann Ness
+- _block: text
+  heading: Safeguarding Coordinator
+  to_confirm: false
+  body: |
+    Mrs Catherine Ann Ness
+
+    [{{contact.safeguarding}}](mailto:{{contact.safeguarding}}). See also the [Safeguarding page](safeguarding.html).
+listed_under: about
+position: 2
+description: Who to ask for at Kelty Kirk, the Church of Scotland congregation in Kelty, Fife.
+strip: true

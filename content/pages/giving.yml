@@ -1,0 +1,15 @@
+title: Giving
+intro: ''
+blocks:
+- _block: text
+  heading: Giving by bank transfer
+  to_confirm: false
+  body: |
+    You can donate by bank transfer or set up a standing order:
+
+    **Account name:** Kelty Parish Church of Scotland
+    **Sort code:** 83-23-39
+    **Account number:** 00220517
+listed_under: footer
+position: 2
+description: How to give to Kelty Kirk, a Church of Scotland congregation in Kelty, Fife, by bank transfer or standing order.

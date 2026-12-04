@@ -1,0 +1,26 @@
+title: Access and parking
+blocks:
+- _block: map
+  heading: Where we are
+  caption: The church is at the corner of Oakfield Street and Station Road.
+- _block: text
+  heading: Parking
+  to_confirm: false
+  body: |
+    You can park on the roads near the church.
+- _block: text
+  heading: Step-free access
+  to_confirm: false
+  body: |
+    There is step-free access through the main entrance and a ramp inside the building.
+- _block: text
+  heading: Getting here by bus
+  to_confirm: false
+  body: |
+    Stagecoach buses run through Kelty. The nearest railway station is Cowdenbeath, about three miles away.
+
+    Routes and times change, so check before you travel:
+
+    - [Plan your journey on Google Maps](https://www.google.com/maps/dir/?api=1&destination=56.1326856%2C-3.3787940&travelmode=transit), with the church already set as where you are going
+    - [Traveline Scotland journey planner](https://www.travelinescotland.com/journey-planner): enter KY4 0DA as where you are going
+description: Parking, step-free access and buses to Kelty Kirk, at the corner of Oakfield Street and Station Road.

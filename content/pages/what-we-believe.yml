@@ -1,0 +1,23 @@
+title: What we believe
+intro: What we believe is set out in the creeds and statements below, each given here in full.
+blocks:
+- _block: links
+  heading: As Christians
+  pages:
+  - content/pages/apostles-creed.yml
+  - content/pages/nicene-creed.yml
+  - content/pages/statement-of-faith.yml
+- _block: links
+  heading: As Presbyterians
+  pages:
+  - content/pages/westminster-confession.yml
+  - content/pages/scots-confession.yml
+- _block: text
+  heading: The standards we hold to
+  to_confirm: false
+  body: |
+    The Church of Scotland takes the Bible as its supreme rule of faith and life. Since 1 January 2026 its subordinate standards have been those in its Book of Confessions: the Apostles’ Creed, the Nicene Creed, the Scots Confession, the Westminster Confession of Faith and the 1992 Statement of Faith, each linked above. Before that, the Westminster Confession was the principal subordinate standard.
+listed_under: about
+position: 1
+card: What this congregation holds to, and the standards the Church of Scotland sets.
+description: What Kelty Kirk believes, set out in the creeds and statements of faith of the Church of Scotland, each given in full.

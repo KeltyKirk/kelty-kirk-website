@@ -1,0 +1,26 @@
+intro: ''
+albums:
+  - title: Quiz night
+    intro: The annual quiz, held in the church.
+    photos:
+      - image: content/media/church-social-evening-1.jpg
+        alt: "Quiz night in the church. Tables are full of people with drinks and snacks, and four friends smile at the camera from the front table."
+        caption: Our annual quiz night, held in the church.
+        people: true
+        consent: true
+      - image: content/media/church-social-evening-2.jpg
+        alt: "Quiz night seen from the front of the church. The tables fill the room, and many people turn to smile at the camera."
+        caption: Every table taken for the annual quiz.
+        people: true
+        consent: true
+      - image: content/media/church-social-evening-3.jpg
+        alt: "Quiz teams chatting at tables along the side wall, under the tall stained glass windows."
+        caption: Teams settling in before the first round.
+        people: true
+        consent: true
+      - image: content/media/church-social-evening-4.jpg
+        alt: "Quiz night guests smiling at the camera."
+        caption: Quiz night brings the community together.
+        people: true
+        consent: true
+description: Photos from life at Kelty Kirk, the Church of Scotland congregation in Kelty, Fife.

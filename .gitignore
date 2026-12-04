@@ -1,0 +1,13 @@
+# Built by build/build.py and published by the workflow, never committed.
+/*.html
+/whats-on.txt
+/whats-on.ics
+/sitemap.xml
+/robots.txt
+/images/
+/files/
+/_site/
+__pycache__/
+
+# Made by bin/check setup for the site build; never committed.
+/.venv/

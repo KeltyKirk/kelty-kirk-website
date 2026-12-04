@@ -1,0 +1,31 @@
+title: Central Fife Cluster
+intro: 'Kelty Kirk is one of the five churches in the Central Fife Cluster. The other four churches are:'
+blocks:
+- _block: text
+  heading: Auchterderran and Kinglassie
+  to_confirm: false
+  body: |
+    [Auchterderran and Kinglassie website](https://www.fifefaith.org/)
+
+    [Auchterderran and Kinglassie on Facebook](https://www.facebook.com/profile.php?id=61596909142704)
+- _block: text
+  heading: Beath and Cowdenbeath North
+  to_confirm: false
+  body: |
+    [Beath and Cowdenbeath North website](https://www.beathandnorth.org.uk/)
+
+    [Beath and Cowdenbeath North on Facebook](https://www.facebook.com/BeathandNorth/)
+- _block: text
+  heading: Cowdenbeath Trinity
+  to_confirm: false
+  body: |
+    Email: [trinitykirk@yahoo.co.uk](mailto:trinitykirk@yahoo.co.uk)
+- _block: text
+  heading: Lochgelly and Benarty St Serf’s
+  to_confirm: false
+  body: |
+    [Lochgelly and Benarty St Serf’s on Facebook](https://www.facebook.com/stserfschurch/)
+listed_under: about
+position: 4
+card: The other Church of Scotland congregations we work alongside in Central Fife.
+description: The churches that make up the Central Fife Cluster of Fife Presbytery, alongside Kelty Kirk.

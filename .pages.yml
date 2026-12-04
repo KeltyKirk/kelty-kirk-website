@@ -1,0 +1,1387 @@
+# Pages CMS configuration: https://pagescms.org
+# Each save commits to this repository; .github/workflows/build.yml then
+# rebuilds the site from content/ within a minute or two.
+
+media:
+  - name: images
+    label: Photos
+    input: content/media
+    output: content/media
+    categories: [image]
+    rename: safe
+  - name: sheets
+    label: Sheets and PDFs
+    input: content/files
+    output: content/files
+    categories: [document]
+    rename: safe
+
+components:
+  sections:
+    label: Sections
+    type: object
+    fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: to_confirm
+        label: Still to confirm
+        description: Shows a To confirm marker on the page. Untick it once the text below is correct.
+        type: boolean
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          switcher: false
+          media: false
+
+  # Every page below its fixed top part is a list of these. The build decides
+  # how each one looks, so editors choose what goes where but not the styling.
+  blocks:
+    label: Page content
+    description: A notice always shows first, wherever it sits in the list.
+    type: block
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{heading}{label}{alt}"
+    blocks:
+      - name: text
+        label: Text section
+        component: sections
+      - name: notice
+        label: Notice
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: body
+            label: Text
+            type: rich-text
+            options:
+              switcher: false
+              media: false
+          - name: until
+            label: Show until
+            description: The notice comes off the website the day after this date.
+            default: ""
+            type: date
+            options:
+              format: yyyy-MM-dd
+            required: true
+      - name: photo
+        label: Photo
+        fields:
+          - name: image
+            label: Photo
+            description: Only people who have agreed to appear, and for a child, a parent or guardian.
+            type: image
+            options:
+              media: images
+            required: true
+          - name: alt
+            label: Description
+            description: What the photo shows, for people who cannot see it. Describe it as you would over the phone. One or two sentences. Do not start with Photo of.
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            description: Shown beside the photo.
+            type: string
+      - name: button
+        label: Button
+        fields:
+          - name: label
+            label: Label
+            description: The first button on a page is solid and any after it are outlined, so put the one most people need first.
+            type: string
+            required: true
+          - name: page
+            label: Goes to a page
+            type: reference
+            options:
+              collection: pages
+              label: "{title}"
+              search: title
+          - name: url
+            label: Or goes to a web or email address
+            description: Used only when no page is chosen above. For email, type the address on its own.
+            type: string
+      - name: links
+        label: Links to pages
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: pages
+            label: Pages
+            description: Each link shows the page’s title and its Link summary.
+            type: reference
+            required: true
+            options:
+              collection: pages
+              multiple: true
+              label: "{title}"
+              search: title
+      - name: questions
+        label: Questions and answers
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: lede
+            label: Introduction
+            type: text
+          - name: items
+            label: Questions
+            component: sections
+            list: true
+      - name: map
+        label: Map
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: caption
+            label: Text above the map
+            description: Only the first map on a page is shown. The map always shows the church.
+            type: text
+      - name: calendar
+        label: What’s on
+        fields:
+          - name: intro
+            label: Text above the calendar
+            description: The calendar itself is edited under What’s on.
+            type: text
+      - name: next
+        label: Next meeting
+        fields:
+          - name: heading
+            label: Heading
+            description: Leave empty for Next meeting.
+            type: string
+          - name: title
+            label: Activity
+            description: The name of the activity under What’s on, typed exactly as it is there. Shows its next date, and nothing if no date is coming up.
+            type: string
+            required: true
+
+content:
+  - name: this-week
+    label: This week
+    description: The box on the home page. Saving publishes it within about a minute. Once this date has passed, the box shows the next service ticked Show in the This week box under What’s on.
+    type: file
+    path: content/this-week.yml
+    format: yaml
+    fields:
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+        required: true
+      - name: time
+        label: Time
+        description: For example, 11am.
+        type: string
+        required: true
+        pattern:
+          regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+          message: Write the time like 11am or 10.30am.
+      - name: venue
+        label: Where
+        description: Kelty Kirk, or the other church when a joint service is held there.
+        type: string
+        required: true
+      - name: address
+        label: Address
+        type: string
+        required: true
+      - name: joint_with
+        label: Joint service with
+        description: The other church’s name, for example Cowdenbeath Trinity. Leave empty for our own service.
+        type: string
+
+  - name: whats-on
+    label: What’s on
+    description: One entry per activity. Past dates drop off by themselves. Saving publishes within about a minute.
+    type: file
+    path: content/whats-on.yml
+    format: yaml
+    fields:
+      - name: activities
+        label: Activities
+        type: block
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}, {week} {day}{first_date}{date}"
+        blocks:
+          - name: weekly
+            label: Every week
+            fields:
+              - name: title
+                label: Name
+                type: string
+                required: true
+              - name: kind
+                label: Type
+                description: Sets the small icon shown next to it on the calendar.
+                type: select
+                default: group
+                options:
+                  values:
+                    - value: worship
+                      label: Worship
+                    - value: group
+                      label: Group or club
+                    - value: social
+                      label: Social
+                    - value: activity
+                      label: Sport and exercise
+                    - value: special
+                      label: Special event
+              - name: this_week
+                label: Show in the This week box
+                description: Tick for Sunday services. When This week is out of date, the home page shows the next ticked one.
+                type: boolean
+              - name: day
+                label: Day
+                type: select
+                required: true
+                options:
+                  values:
+                    - value: Sunday
+                      label: Sunday
+                    - value: Monday
+                      label: Monday
+                    - value: Tuesday
+                      label: Tuesday
+                    - value: Wednesday
+                      label: Wednesday
+                    - value: Thursday
+                      label: Thursday
+                    - value: Friday
+                      label: Friday
+                    - value: Saturday
+                      label: Saturday
+              - name: time
+                label: Time
+                type: string
+                description: For example, 2pm or 2.30pm. With no set time, type morning, afternoon or evening, or leave it empty.
+                pattern:
+                  regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+                  message: Write the time like 2pm or 2.30pm, or type morning, afternoon or evening.
+              - name: ends_at
+                label: Finishes
+                description: For example, 4pm.
+                type: string
+                pattern:
+                  regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+                  message: Write the time like 4pm or 4.30pm.
+              - name: hide_place
+                label: Do not show where it is
+                type: boolean
+                description: Tick to leave the place off the calendar, for example for a group that meets in someone’s home. Leave Where, Address and Place empty too.
+              - name: venue
+                label: Where
+                type: string
+                description: Leave empty for the church. Otherwise the place’s name, for example Benarty View.
+              - name: address
+                label: Address
+                type: string
+                description: Only for somewhere other than the church.
+              - name: location
+                label: Place from the list
+                description: Or pick a place from Places instead of typing Where and Address. Leave all three empty for the church.
+                type: reference
+                options:
+                  collection: locations
+                  value: "{path}"
+                  label: "{fields.name}"
+              - name: about
+                label: Short line
+                description: One sentence shown beside it on the calendar and in the List view.
+                type: text
+              - name: description
+                label: More about it
+                type: text
+                description: Shown when someone opens More about this. Leave a blank line between paragraphs.
+              - name: cost
+                label: Cost
+                type: string
+                description: A few words, for example £3 or Free. Leave empty if you do not know.
+              - name: bring
+                label: What to bring
+                type: string
+              - name: access
+                label: Access
+                type: string
+                description: Anything about getting in or moving around that the Access and parking page does not say.
+              - name: contact
+                label: Who to ask
+                type: string
+                description: A role, for example The Minister. Not a name or an email address, as it shows on the website.
+              - name: map_link
+                label: Map link
+                type: string
+                description: Only needed when you type Where yourself. A place from the list has its own. A link to the place on a map, starting https://. For somewhere in the church building, type access-and-parking.html.
+                pattern:
+                  regex: "^$|^https://\\S+$|^access-and-parking\\.html$"
+                  message: Start with https:// or type access-and-parking.html.
+              - name: attachments
+                label: Sheets to download
+                type: object
+                list: true
+                description: Each sheet shows as a download with its size under More about this. To remove one, delete its row.
+                fields:
+                  - name: label
+                    label: Name of the sheet
+                    type: string
+                    required: true
+                    description: For example, Order of service.
+                  - name: file
+                    label: File
+                    description: A PDF. In Word, use File, Save As, PDF first. Put the date in the file name, for example order-of-service-2026-12-06.pdf, so it does not replace last week’s. Keep it under 5 MB.
+                    type: file
+                    required: true
+                    options:
+                      media: sheets
+                      extensions: [pdf]
+              - name: confirm_each_date
+                label: Confirm each date
+                type: boolean
+                description: Tick to show each date as Not yet confirmed until someone checks it. The dates to check are listed on the editors’ checklist page, editors-checklist.html.
+              - name: confirmed_until
+                label: Confirmed up to
+                default: ""
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                description: Every date up to and including this one shows as Confirmed. Only used when Confirm each date is ticked.
+              - name: ends
+                label: Last date
+                default: ""
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                description: Only if it is stopping for good. Leave empty if it carries on.
+              - name: pauses
+                label: Breaks
+                type: object
+                list: true
+                description: A row for each spell it does not run, such as the summer. Both dates are included.
+                fields:
+                  - name: from
+                    label: From
+                    type: date
+                    options:
+                      format: yyyy-MM-dd
+                    required: true
+                  - name: to
+                    label: To
+                    type: date
+                    options:
+                      format: yyyy-MM-dd
+                    required: true
+              - name: changes
+                label: Changes to one date
+                type: object
+                list: true
+                description: "For one week that is different: a speaker’s name, or to call off just that week."
+                fields:
+                  - name: date
+                    label: Date
+                    type: date
+                    options:
+                      format: yyyy-MM-dd
+                    required: true
+                  - name: cancelled
+                    label: Not on that week
+                    type: boolean
+                  - name: confirmed
+                    label: Date checked
+                    type: boolean
+                    description: Tick once someone has checked this date. Only used when Confirm each date is ticked.
+                  - name: note
+                    label: Note for that week
+                    type: string
+                    description: "Anything else different that day, for example: Starts at 3pm."
+                  - name: topic
+                    label: Topic
+                    type: string
+                    description: For a talk, what it is about, for example Christmas Crafts.
+                  - name: presenter
+                    label: Speaker
+                    type: string
+                    description: The speaker’s or leader’s name, for example Jane Smith.
+                  - name: presenter_role
+                    label: Speaker’s role
+                    type: string
+                    description: "A few words shown after the name, in lower case unless it is a name, with no full stop, for example: local artist. Shows as: Jane Smith, local artist."
+                  - name: presenter_about
+                    label: About the speaker
+                    type: text
+                    description: Optional, a longer sentence or two about them, only what they are happy to have on the website. Leave empty if the role says enough.
+          - name: fortnightly
+            label: Every two weeks
+            fields:
+              - name: title
+                label: Name
+                type: string
+                required: true
+              - name: kind
+                label: Type
+                description: Sets the small icon shown next to it on the calendar.
+                type: select
+                default: group
+                options:
+                  values:
+                    - value: worship
+                      label: Worship
+                    - value: group
+                      label: Group or club
+                    - value: social
+                      label: Social
+                    - value: activity
+                      label: Sport and exercise
+                    - value: special
+                      label: Special event
+              - name: this_week
+                label: Show in the This week box
+                description: Tick for Sunday services. When This week is out of date, the home page shows the next ticked one.
+                type: boolean
+              - name: first_date
+                label: First date
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                required: true
+                description: Any date it actually runs on. It then runs every two weeks from that date, on the same day of the week.
+              - name: time
+                label: Time
+                type: string
+                description: For example, 2pm or 2.30pm. With no set time, type morning, afternoon or evening, or leave it empty.
+                pattern:
+                  regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+                  message: Write the time like 2pm or 2.30pm, or type morning, afternoon or evening.
+              - name: ends_at
+                label: Finishes
+                description: For example, 4pm.
+                type: string
+                pattern:
+                  regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+                  message: Write the time like 4pm or 4.30pm.
+              - name: hide_place
+                label: Do not show where it is
+                type: boolean
+                description: Tick to leave the place off the calendar, for example for a group that meets in someone’s home. Leave Where, Address and Place empty too.
+              - name: venue
+                label: Where
+                type: string
+                description: Leave empty for the church. Otherwise the place’s name, for example Benarty View.
+              - name: address
+                label: Address
+                type: string
+                description: Only for somewhere other than the church.
+              - name: location
+                label: Place from the list
+                description: Or pick a place from Places instead of typing Where and Address. Leave all three empty for the church.
+                type: reference
+                options:
+                  collection: locations
+                  value: "{path}"
+                  label: "{fields.name}"
+              - name: about
+                label: Short line
+                description: One sentence shown beside it on the calendar and in the List view.
+                type: text
+              - name: description
+                label: More about it
+                type: text
+                description: Shown when someone opens More about this. Leave a blank line between paragraphs.
+              - name: cost
+                label: Cost
+                type: string
+                description: A few words, for example £3 or Free. Leave empty if you do not know.
+              - name: bring
+                label: What to bring
+                type: string
+              - name: access
+                label: Access
+                type: string
+                description: Anything about getting in or moving around that the Access and parking page does not say.
+              - name: contact
+                label: Who to ask
+                type: string
+                description: A role, for example The Minister. Not a name or an email address, as it shows on the website.
+              - name: map_link
+                label: Map link
+                type: string
+                description: Only needed when you type Where yourself. A place from the list has its own. A link to the place on a map, starting https://. For somewhere in the church building, type access-and-parking.html.
+                pattern:
+                  regex: "^$|^https://\\S+$|^access-and-parking\\.html$"
+                  message: Start with https:// or type access-and-parking.html.
+              - name: attachments
+                label: Sheets to download
+                type: object
+                list: true
+                description: Each sheet shows as a download with its size under More about this. To remove one, delete its row.
+                fields:
+                  - name: label
+                    label: Name of the sheet
+                    type: string
+                    required: true
+                    description: For example, Order of service.
+                  - name: file
+                    label: File
+                    description: A PDF. In Word, use File, Save As, PDF first. Put the date in the file name, for example order-of-service-2026-12-06.pdf, so it does not replace last week’s. Keep it under 5 MB.
+                    type: file
+                    required: true
+                    options:
+                      media: sheets
+                      extensions: [pdf]
+              - name: confirm_each_date
+                label: Confirm each date
+                type: boolean
+                description: Tick to show each date as Not yet confirmed until someone checks it. The dates to check are listed on the editors’ checklist page, editors-checklist.html.
+              - name: confirmed_until
+                label: Confirmed up to
+                default: ""
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                description: Every date up to and including this one shows as Confirmed. Only used when Confirm each date is ticked.
+              - name: ends
+                label: Last date
+                default: ""
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                description: Only if it is stopping for good. Leave empty if it carries on.
+              - name: pauses
+                label: Breaks
+                type: object
+                list: true
+                description: A row for each spell it does not run, such as the summer. Both dates are included.
+                fields:
+                  - name: from
+                    label: From
+                    type: date
+                    options:
+                      format: yyyy-MM-dd
+                    required: true
+                  - name: to
+                    label: To
+                    type: date
+                    options:
+                      format: yyyy-MM-dd
+                    required: true
+              - name: changes
+                label: Changes to one date
+                type: object
+                list: true
+                description: "For one week that is different: a speaker’s name, or to call off just that week."
+                fields:
+                  - name: date
+                    label: Date
+                    type: date
+                    options:
+                      format: yyyy-MM-dd
+                    required: true
+                  - name: cancelled
+                    label: Not on that week
+                    type: boolean
+                  - name: confirmed
+                    label: Date checked
+                    type: boolean
+                    description: Tick once someone has checked this date. Only used when Confirm each date is ticked.
+                  - name: note
+                    label: Note for that week
+                    type: string
+                    description: "Anything else different that day, for example: Starts at 3pm."
+                  - name: topic
+                    label: Topic
+                    type: string
+                    description: For a talk, what it is about, for example Christmas Crafts.
+                  - name: presenter
+                    label: Speaker
+                    type: string
+                    description: The speaker’s or leader’s name, for example Jane Smith.
+                  - name: presenter_role
+                    label: Speaker’s role
+                    type: string
+                    description: "A few words shown after the name, in lower case unless it is a name, with no full stop, for example: local artist. Shows as: Jane Smith, local artist."
+                  - name: presenter_about
+                    label: About the speaker
+                    type: text
+                    description: Optional, a longer sentence or two about them, only what they are happy to have on the website. Leave empty if the role says enough.
+          - name: monthly
+            label: Every month
+            fields:
+              - name: title
+                label: Name
+                type: string
+                required: true
+              - name: kind
+                label: Type
+                description: Sets the small icon shown next to it on the calendar.
+                type: select
+                default: group
+                options:
+                  values:
+                    - value: worship
+                      label: Worship
+                    - value: group
+                      label: Group or club
+                    - value: social
+                      label: Social
+                    - value: activity
+                      label: Sport and exercise
+                    - value: special
+                      label: Special event
+              - name: this_week
+                label: Show in the This week box
+                description: Tick for Sunday services. When This week is out of date, the home page shows the next ticked one.
+                type: boolean
+              - name: first_date
+                label: First date
+                default: ""
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                description: Leave empty if it is already running. Otherwise the date it first runs.
+              - name: week
+                label: Week of the month
+                type: select
+                required: true
+                options:
+                  values:
+                    - value: First
+                      label: First
+                    - value: Second
+                      label: Second
+                    - value: Third
+                      label: Third
+                    - value: Fourth
+                      label: Fourth
+                    - value: Last
+                      label: Last
+              - name: day
+                label: Day
+                type: select
+                required: true
+                options:
+                  values:
+                    - value: Sunday
+                      label: Sunday
+                    - value: Monday
+                      label: Monday
+                    - value: Tuesday
+                      label: Tuesday
+                    - value: Wednesday
+                      label: Wednesday
+                    - value: Thursday
+                      label: Thursday
+                    - value: Friday
+                      label: Friday
+                    - value: Saturday
+                      label: Saturday
+              - name: time
+                label: Time
+                type: string
+                description: For example, 2pm or 2.30pm. With no set time, type morning, afternoon or evening, or leave it empty.
+                pattern:
+                  regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+                  message: Write the time like 2pm or 2.30pm, or type morning, afternoon or evening.
+              - name: ends_at
+                label: Finishes
+                description: For example, 4pm.
+                type: string
+                pattern:
+                  regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+                  message: Write the time like 4pm or 4.30pm.
+              - name: hide_place
+                label: Do not show where it is
+                type: boolean
+                description: Tick to leave the place off the calendar, for example for a group that meets in someone’s home. Leave Where, Address and Place empty too.
+              - name: venue
+                label: Where
+                type: string
+                description: Leave empty for the church. Otherwise the place’s name, for example Benarty View.
+              - name: address
+                label: Address
+                type: string
+                description: Only for somewhere other than the church.
+              - name: location
+                label: Place from the list
+                description: Or pick a place from Places instead of typing Where and Address. Leave all three empty for the church.
+                type: reference
+                options:
+                  collection: locations
+                  value: "{path}"
+                  label: "{fields.name}"
+              - name: about
+                label: Short line
+                description: One sentence shown beside it on the calendar and in the List view.
+                type: text
+              - name: description
+                label: More about it
+                type: text
+                description: Shown when someone opens More about this. Leave a blank line between paragraphs.
+              - name: cost
+                label: Cost
+                type: string
+                description: A few words, for example £3 or Free. Leave empty if you do not know.
+              - name: bring
+                label: What to bring
+                type: string
+              - name: access
+                label: Access
+                type: string
+                description: Anything about getting in or moving around that the Access and parking page does not say.
+              - name: contact
+                label: Who to ask
+                type: string
+                description: A role, for example The Minister. Not a name or an email address, as it shows on the website.
+              - name: map_link
+                label: Map link
+                type: string
+                description: Only needed when you type Where yourself. A place from the list has its own. A link to the place on a map, starting https://. For somewhere in the church building, type access-and-parking.html.
+                pattern:
+                  regex: "^$|^https://\\S+$|^access-and-parking\\.html$"
+                  message: Start with https:// or type access-and-parking.html.
+              - name: attachments
+                label: Sheets to download
+                type: object
+                list: true
+                description: Each sheet shows as a download with its size under More about this. To remove one, delete its row.
+                fields:
+                  - name: label
+                    label: Name of the sheet
+                    type: string
+                    required: true
+                    description: For example, Order of service.
+                  - name: file
+                    label: File
+                    description: A PDF. In Word, use File, Save As, PDF first. Put the date in the file name, for example order-of-service-2026-12-06.pdf, so it does not replace last week’s. Keep it under 5 MB.
+                    type: file
+                    required: true
+                    options:
+                      media: sheets
+                      extensions: [pdf]
+              - name: confirm_each_date
+                label: Confirm each date
+                type: boolean
+                description: Tick to show each date as Not yet confirmed until someone checks it. The dates to check are listed on the editors’ checklist page, editors-checklist.html.
+              - name: confirmed_until
+                label: Confirmed up to
+                default: ""
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                description: Every date up to and including this one shows as Confirmed. Only used when Confirm each date is ticked.
+              - name: ends
+                label: Last date
+                default: ""
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                description: Only if it is stopping for good. Leave empty if it carries on.
+              - name: pauses
+                label: Breaks
+                type: object
+                list: true
+                description: A row for each spell it does not run, such as the summer. Both dates are included.
+                fields:
+                  - name: from
+                    label: From
+                    type: date
+                    options:
+                      format: yyyy-MM-dd
+                    required: true
+                  - name: to
+                    label: To
+                    type: date
+                    options:
+                      format: yyyy-MM-dd
+                    required: true
+              - name: changes
+                label: Changes to one date
+                type: object
+                list: true
+                description: "For one month that is different: a speaker’s name, or to call off just that month."
+                fields:
+                  - name: date
+                    label: Date
+                    type: date
+                    options:
+                      format: yyyy-MM-dd
+                    required: true
+                  - name: cancelled
+                    label: Not on that date
+                    type: boolean
+                  - name: confirmed
+                    label: Date checked
+                    type: boolean
+                    description: Tick once someone has checked this date. Only used when Confirm each date is ticked.
+                  - name: note
+                    label: Note for that date
+                    type: string
+                    description: "Anything else different that day, for example: Starts at 3pm."
+                  - name: topic
+                    label: Topic
+                    type: string
+                    description: For a talk, what it is about, for example Christmas Crafts.
+                  - name: presenter
+                    label: Speaker
+                    type: string
+                    description: The speaker’s or leader’s name, for example Jane Smith.
+                  - name: presenter_role
+                    label: Speaker’s role
+                    type: string
+                    description: "A few words shown after the name, in lower case unless it is a name, with no full stop, for example: local artist. Shows as: Jane Smith, local artist."
+                  - name: presenter_about
+                    label: About the speaker
+                    type: text
+                    description: Optional, a longer sentence or two about them, only what they are happy to have on the website. Leave empty if the role says enough.
+          - name: one-off
+            label: One-off
+            fields:
+              - name: title
+                label: Name
+                type: string
+                required: true
+                description: For example, Harvest Thanksgiving.
+              - name: series
+                label: Part of a series
+                description: For one date in a run, such as the Advent Bible Study. The date then shows the series’ description, sheets, place and usual time. Anything you fill in below replaces the series’ own for this date only. Make the series under Series first.
+                type: reference
+                options:
+                  collection: series
+                  value: "{path}"
+                  label: "{title}"
+                  search: title
+              - name: kind
+                label: Type
+                description: Sets the small icon shown next to it on the calendar.
+                type: select
+                default: special
+                options:
+                  values:
+                    - value: worship
+                      label: Worship
+                    - value: group
+                      label: Group or club
+                    - value: social
+                      label: Social
+                    - value: activity
+                      label: Sport and exercise
+                    - value: special
+                      label: Special event
+              - name: this_week
+                label: Show in the This week box
+                description: Tick for Sunday services. When This week is out of date, the home page shows the next ticked one.
+                type: boolean
+              - name: date
+                label: Date
+                type: date
+                options:
+                  format: yyyy-MM-dd
+                required: true
+              - name: time
+                label: Time
+                type: string
+                description: For example, 2pm or 2.30pm. With no set time, type morning, afternoon or evening, or leave it empty.
+                pattern:
+                  regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+                  message: Write the time like 2pm or 2.30pm, or type morning, afternoon or evening.
+              - name: ends_at
+                label: Finishes
+                description: For example, 4pm.
+                type: string
+                pattern:
+                  regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+                  message: Write the time like 4pm or 4.30pm.
+              - name: hide_place
+                label: Do not show where it is
+                type: boolean
+                description: Tick to leave the place off the calendar, for example for a group that meets in someone’s home. Leave Where, Address and Place empty too.
+              - name: venue
+                label: Where
+                type: string
+                description: Leave empty for the church. Otherwise the place’s name, for example Benarty View.
+              - name: address
+                label: Address
+                type: string
+                description: Only for somewhere other than the church.
+              - name: location
+                label: Place from the list
+                description: Or pick a place from Places instead of typing Where and Address. Leave all three empty for the church.
+                type: reference
+                options:
+                  collection: locations
+                  value: "{path}"
+                  label: "{fields.name}"
+              - name: note
+                label: Note
+                type: text
+                description: "Shown under the event, for example: Bring tins or a donation."
+              - name: topic
+                label: Topic
+                type: string
+                description: For a talk, what it is about, for example Christmas Crafts.
+              - name: presenter
+                label: Speaker
+                type: string
+                description: The speaker’s or leader’s name, for example Jane Smith.
+              - name: presenter_role
+                label: Speaker’s role
+                type: string
+                description: "A few words shown after the name, in lower case unless it is a name, with no full stop, for example: local artist. Shows as: Jane Smith, local artist."
+              - name: presenter_about
+                label: About the speaker
+                type: text
+                description: Optional, a longer sentence or two about them, only what they are happy to have on the website. Leave empty if the role says enough.
+              - name: about
+                label: Short line
+                description: One sentence shown beside it on the calendar and in the List view.
+                type: text
+              - name: description
+                label: More about it
+                type: text
+                description: Shown when someone opens More about this. Leave a blank line between paragraphs.
+              - name: cost
+                label: Cost
+                type: string
+                description: A few words, for example £3 or Free. Leave empty if you do not know.
+              - name: bring
+                label: What to bring
+                type: string
+              - name: access
+                label: Access
+                type: string
+                description: Anything about getting in or moving around that the Access and parking page does not say.
+              - name: contact
+                label: Who to ask
+                type: string
+                description: A role, for example The Minister. Not a name or an email address, as it shows on the website.
+              - name: map_link
+                label: Map link
+                type: string
+                description: Only needed when you type Where yourself. A place from the list has its own. A link to the place on a map, starting https://. For somewhere in the church building, type access-and-parking.html.
+                pattern:
+                  regex: "^$|^https://\\S+$|^access-and-parking\\.html$"
+                  message: Start with https:// or type access-and-parking.html.
+              - name: attachments
+                label: Sheets to download
+                type: object
+                list: true
+                description: Each sheet shows as a download with its size under More about this. To remove one, delete its row.
+                fields:
+                  - name: label
+                    label: Name of the sheet
+                    type: string
+                    required: true
+                    description: For example, Order of service.
+                  - name: file
+                    label: File
+                    description: A PDF. In Word, use File, Save As, PDF first. Put the date in the file name, for example order-of-service-2026-12-06.pdf, so it does not replace last week’s. Keep it under 5 MB.
+                    type: file
+                    required: true
+                    options:
+                      media: sheets
+                      extensions: [pdf]
+
+  - name: series
+    label: Series
+    description: A run of dates that share one description, one set of sheets and one place, such as the Advent Bible Study. Add each date under What’s on as a One-off and pick the series there.
+    type: collection
+    path: content/series
+    filename: "{primary}.yml"
+    format: yaml
+    operations:
+      create: true
+      rename: false
+      delete: false
+    view:
+      fields: [title, time]
+      primary: title
+      sort: [title]
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+        description: For example, Advent Bible Study. Shown in the list on each date.
+      - name: time
+        label: Usual time
+        type: string
+        description: For example, 10.30am. A date with its own time keeps it.
+        pattern:
+          regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+          message: Write the time like 2pm or 2.30pm, or type morning, afternoon or evening.
+      - name: ends_at
+        label: Usual finishing time
+        type: string
+        description: For example, 11.30am.
+        pattern:
+          regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
+          message: Write the time like 4pm or 4.30pm.
+      - name: about
+        label: Short line
+        description: One sentence shown beside each date on the calendar and in the List view.
+        type: text
+      - name: description
+        label: More about it
+        type: text
+        description: Shown on every date when someone opens More about this. Leave a blank line between paragraphs.
+      - name: hide_place
+        label: Do not show where it is
+        type: boolean
+        description: Tick to leave the place off the calendar, for example for a group that meets in someone’s home. Leave Where, Address and Place empty too.
+      - name: venue
+        label: Where
+        type: string
+        description: Leave empty for the church. Otherwise the place’s name, for example Benarty View.
+      - name: address
+        label: Address
+        type: string
+        description: Only for somewhere other than the church.
+      - name: location
+        label: Place from the list
+        description: Or pick a place from Places instead of typing Where and Address. Leave all three empty for the church.
+        type: reference
+        options:
+          collection: locations
+          value: "{path}"
+          label: "{fields.name}"
+      - name: map_link
+        label: Map link
+        type: string
+        description: Only needed when you type Where yourself. A place from the list has its own. A link to the place on a map, starting https://. For somewhere in the church building, type access-and-parking.html.
+        pattern:
+          regex: "^$|^https://\\S+$|^access-and-parking\\.html$"
+          message: Start with https:// or type access-and-parking.html.
+      - name: cost
+        label: Cost
+        type: string
+        description: A few words, for example £3 or Free. Leave empty if you do not know.
+      - name: bring
+        label: What to bring
+        type: string
+      - name: access
+        label: Access
+        type: string
+        description: Anything about getting in or moving around that the Access and parking page does not say.
+      - name: contact
+        label: Who to ask
+        type: string
+        description: A role, for example The Minister. Not a name or an email address, as it shows on the website.
+      - name: attachments
+        label: Sheets to download
+        type: object
+        list: true
+        description: Each sheet shows as a download with its size on every date. To remove one, delete its row.
+        fields:
+          - name: label
+            label: Name of the sheet
+            type: string
+            required: true
+            description: For example, Week 1 study sheet.
+          - name: file
+            label: File
+            description: A PDF. In Word, use File, Save As, PDF first. Put the date in the file name, for example order-of-service-2026-12-06.pdf, so it does not replace last week’s. Keep it under 5 MB.
+            type: file
+            required: true
+            options:
+              media: sheets
+              extensions: [pdf]
+
+  - name: locations
+    label: Places
+    description: Places an event or series can be held, to pick from a list on it instead of typing the address each time. A place cannot be deleted here, as events may still use it.
+    type: collection
+    path: content/locations
+    filename: "{primary}.yml"
+    format: yaml
+    operations:
+      create: true
+      rename: false
+      delete: false
+    view:
+      fields: [name, address]
+      primary: name
+      sort: [name]
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+        description: "As visitors will see it, for example: Kelty Kirk: hall."
+      - name: address
+        label: Address
+        type: string
+        description: For example, Oakfield Street, Kelty, Fife KY4 0DA.
+      - name: map_link
+        label: Map link
+        type: string
+        description: A link to the place on a map, starting https://. For somewhere in the church building, type access-and-parking.html.
+        pattern:
+          regex: "^$|^https://\\S+$|^access-and-parking\\.html$"
+          message: Start with https:// or type access-and-parking.html.
+
+  - name: home
+    label: Home page
+    description: Saving publishes to the website within about a minute.
+    type: file
+    path: content/home.yml
+    format: yaml
+    fields:
+      - name: welcome
+        label: Welcome
+        type: text
+        required: true
+      - name: photo
+        label: Photo
+        description: Only people who have agreed to appear, and for a child, a parent or guardian.
+        type: image
+        options:
+          media: images
+        required: true
+      - name: photo_description
+        label: Photo description
+        description: What the photo shows, for people who cannot see it. Describe it as you would over the phone. One or two sentences. Do not start with Photo of.
+        type: string
+        required: true
+      - name: blocks
+        label: Below the This week box
+        description: Buttons here are outlined, as the top of the page already has the solid one.
+        component: blocks
+
+      - name: description
+        label: Search engine summary
+        description: One or two sentences, about 120 to 155 characters, saying what the page is for. Shown in Google results.
+        type: text
+
+  - name: access
+    label: Access and parking
+    description: Saving publishes to the website within about a minute. The introduction is always the church’s address from Church details.
+    type: file
+    path: content/access.yml
+    format: yaml
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: blocks
+        component: blocks
+
+      - name: description
+        label: Search engine summary
+        description: One or two sentences, about 120 to 155 characters, saying what the page is for. Shown in Google results.
+        type: text
+
+  - name: gallery
+    label: Photo gallery
+    description: Saving publishes to the website within about a minute. Albums and the photos in them show in the order listed; drag to change it.
+    type: file
+    path: content/gallery.yml
+    format: yaml
+    fields:
+      - name: intro
+        label: Introduction
+        description: Shown in larger type under the title. Write a link as [text](address).
+        type: text
+      - name: description
+        label: Search engine summary
+        description: One or two sentences, about 120 to 155 characters, saying what the page is for. Shown in Google results.
+        type: text
+      - name: albums
+        label: Albums
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Album name
+            description: For example, Harvest 2026.
+            type: string
+            required: true
+          - name: intro
+            label: Introduction
+            description: A sentence shown under the album name.
+            type: text
+          - name: photos
+            label: Photos
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                # Pages CMS gives this title one fixed-height line, so a long
+                # value spills over the next item instead of wrapping.
+                summary: "{caption}"
+            fields:
+              - name: image
+                label: Photo
+                type: image
+                options:
+                  media: images
+                required: true
+              - name: alt
+                label: Description
+                description: What the photo shows, for people who cannot see it. Describe it as you would over the phone. One or two sentences. Do not start with Photo of. Never give a child’s name.
+                type: string
+                required: true
+              - name: caption
+                label: Caption
+                description: A few words, shown with the photo and as its title in this list. Add what the description does not say, such as the occasion. Never give a child’s name.
+                type: string
+                required: true
+              - name: people
+                label: Shows recognisable people
+                description: Anyone a friend or neighbour could pick out.
+                type: boolean
+              - name: consent
+                label: They have all agreed to appear
+                description: For a child, a parent or guardian agrees. Without this tick, a photo with recognisable people stays off the website.
+                type: boolean
+
+      - name: description
+        label: Search engine summary
+        description: One or two sentences, about 120 to 155 characters, saying what the page is for. Shown in Google results.
+        type: text
+
+  - name: pages
+    label: Other pages
+    description: Saving publishes to the website within about a minute. A new page’s web address comes from its title. Pages cannot be renamed or deleted here, as other pages may link to them.
+    type: collection
+    path: content/pages
+    filename: "{primary}.yml"
+    format: yaml
+    operations:
+      create: true
+      rename: false
+      delete: false
+    view:
+      fields: [title]
+      primary: title
+      sort: [title]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        description: Shown in larger type under the title. Write a link as [text](address).
+        type: text
+      - name: blocks
+        component: blocks
+      - name: parked
+        label: Hidden from the website
+        description: Tick to take this page off the website without deleting it. It stays here to edit. Untick it to put the page back.
+        type: boolean
+      - name: chapter_list
+        label: Chapter list
+        description: Adds a list of the page’s sections to jump between, down the side on a computer and in a drop-down on a phone. For a long page such as a confession of faith.
+        type: boolean
+      - name: listed_under
+        label: Listed under
+        description: Where visitors find this page. Main menu pages stay in the menu whatever is chosen.
+        type: select
+        default: footer
+        options:
+          values:
+            - value: about
+              label: About us
+            - value: community
+              label: Community
+            - value: what-we-believe
+              label: What we believe
+            - value: footer
+              label: Footer
+      - name: position
+        label: Position in the list
+        description: Lower numbers come first among the pages listed in the same place.
+        type: number
+      - name: card
+        label: Link summary
+        description: One sentence shown under links to this page.
+        type: text
+      - name: description
+        label: Search engine summary
+        description: One or two sentences, about 120 to 155 characters, saying what the page is for. Shown in Google results.
+        type: text
+
+  - name: site
+    label: Church details
+    description: Shown at the foot of every page. Saving publishes to the website within about a minute.
+    type: file
+    path: content/site.yml
+    format: yaml
+    fields:
+      - name: name
+        label: Short name
+        description: Shown at the top of every page and in search results.
+        type: string
+        required: true
+      - name: legal_name
+        label: Full name
+        type: string
+        required: true
+      - name: charity_number
+        label: Scottish charity number
+        description: Must be shown by law. If left empty, the website shows To confirm in its place.
+        type: string
+        pattern:
+          regex: "^(SC\\d{6})?$"
+          message: A Scottish charity number is SC followed by six digits, for example SC012345.
+      - name: address
+        label: Address
+        description: Where the church’s main entrance is, shown across the site. One line per box.
+        type: string
+        list: true
+        required: true
+      - name: postal_address
+        label: Postal address
+        description: Where post should be sent. One line per box. The By post text on the Contact page is edited on that page.
+        type: string
+        list: true
+      - name: email
+        label: Email
+        description: The main address for general enquiries. Pages refer to it, so changing it here changes it everywhere.
+        type: string
+        required: true
+      - name: repository
+        label: Website on GitHub
+        description: The address of the GitHub repository this website is built from, for example https://github.com/keltykirk/kelty-kirk-website. Adds About this website to the footer. Leave empty to leave it out.
+        type: string
+        pattern:
+          regex: "^$|^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          message: Paste the repository’s address, starting https://github.com/
+      - name: contacts
+        label: Other contact addresses
+        description: Each address is set once here, under a name. Pages show the address by that name, so changing it here changes it everywhere. Fill in only the ones the church uses.
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            description: One lower-case word, such as minister. Pages use these names, so do not rename or remove one that is in use.
+            type: string
+            required: true
+            pattern:
+              regex: "^[a-z-]+$"
+              message: Use lower-case letters only, such as minister or safeguarding.
+          - name: address
+            label: Email address
+            type: string
+            required: true

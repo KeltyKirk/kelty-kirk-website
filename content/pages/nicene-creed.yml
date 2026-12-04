@@ -1,0 +1,60 @@
+title: The Nicene Creed
+intro: The Nicene Creed is the statement of Christian faith agreed at the Councils of Nicaea in 325 and Constantinople in 381, and it is used by churches across the world.
+blocks:
+- _block: text
+  heading: God the Father
+  to_confirm: false
+  body: |
+    We believe in one God,
+    the Father, the Almighty,
+    maker of heaven and earth,
+    of all that is, seen and unseen.
+- _block: text
+  heading: God the Son
+  to_confirm: false
+  body: |
+    We believe in one Lord, Jesus Christ,
+    the only Son of God,
+    eternally begotten of the Father,
+    God from God, Light from Light,
+    true God from true God,
+    begotten, not made,
+    of one Being with the Father;
+    through him all things were made.
+    For us and for our salvation
+    he came down from heaven,
+    was incarnate of the Holy Spirit and the Virgin Mary
+    and became truly human.
+    For our sake he was crucified under Pontius Pilate;
+    he suffered death and was buried.
+    On the third day he rose again
+    in accordance with the Scriptures;
+    he ascended into heaven
+    and is seated at the right hand of the Father.
+    He will come again in glory to judge the living and the dead,
+    and his kingdom will have no end.
+- _block: text
+  heading: The Holy Spirit and the Church
+  to_confirm: false
+  body: |
+    We believe in the Holy Spirit, the Lord, the giver of life,
+    who proceeds from the Father and the Son,
+    who with the Father and the Son is worshipped and glorified,
+    who has spoken through the prophets.
+    We believe in one holy catholic and apostolic Church.
+    We acknowledge one baptism for the forgiveness of sins.
+    We look for the resurrection of the dead,
+    and the life of the world to come. Amen.
+- _block: text
+  heading: About this text
+  to_confirm: false
+  body: |
+    This is the modern ecumenical translation made by the English Language Liturgical Consultation (ELLC) and published in Praying Together (1988). It is the wording the Church of Scotland prints in The Book of Confessions of the Church of Scotland (2025).
+
+    As in that book, the words “and the Son” are included. ELLC prints them in square brackets so that each church can decide whether to say them; the Church of Scotland does. “Worshipped” is spelt the British way, as ELLC expects outside America. Each line above is one of the lines ELLC sets out, and the three sections follow its three paragraphs; the headings are ours, not part of the creed.
+
+    English translations of the Nicene Creed, © 1998 English Language Liturgical Consultation (ELLC), and used by permission. [www.englishtexts.org](https://www.englishtexts.org)
+listed_under: what-we-believe
+position: 2
+card: The full text of the Nicene Creed, the statement of faith shared by churches across the world.
+description: The full text of the Nicene Creed in the modern ecumenical wording used by the Church of Scotland.

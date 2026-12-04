@@ -1,0 +1,33 @@
+title: Get in touch
+intro: ''
+blocks:
+- _block: text
+  heading: General enquiries
+  to_confirm: false
+  body: |
+    [{{email}}](mailto:{{email}})
+- _block: text
+  heading: The Minister
+  to_confirm: false
+  body: |
+    Rev. Peter Gerbrandy-Baird
+
+    [{{contact.minister}}](mailto:{{contact.minister}})
+- _block: text
+  heading: Session Clerk
+  to_confirm: false
+  body: |
+    Mrs Catherine Ann Ness. Please use the general enquiries address above.
+- _block: text
+  heading: Safeguarding Coordinator
+  to_confirm: false
+  body: |
+    Mrs Catherine Ann Ness
+
+    For a concern about the safety or welfare of a child or adult, email [{{contact.safeguarding}}](mailto:{{contact.safeguarding}}). See also our [Safeguarding page](safeguarding.html).
+- _block: text
+  heading: By post
+  to_confirm: false
+  body: |
+    2-4 Station Road, Kelty, Fife KY4 0BN
+description: How to get in touch with Kelty Kirk, including the Minister, the Session Clerk and the Safeguarding Coordinator.

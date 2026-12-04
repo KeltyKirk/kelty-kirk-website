@@ -1,0 +1,48 @@
+title: Privacy
+intro: How this website and Kelty Kirk handle information about you.
+blocks:
+- _block: text
+  heading: Who looks after your information
+  to_confirm: false
+  body: |
+    Kelty Church of Scotland, Oakfield Street, Kelty, Fife KY4 0DA, Scottish charity SC011004, is responsible for any personal information described here.
+
+    To ask about your information, email [{{contact.privacy}}](mailto:{{contact.privacy}}).
+- _block: text
+  heading: This website
+  to_confirm: false
+  body: |
+    This website does not collect or keep any information about you. It has no accounts, no forms that send information to us, no cookies and no analytics or tracking.
+
+    The website is hosted on GitHub Pages. Like any web host, GitHub records the IP address of each visit for security, as set out in the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). We do not see or use these records.
+
+    The typeface is stored on this website itself, so no font service learns that you visited. The map on our [Access and parking](access-and-parking.html) page comes from OpenStreetMap, and only loads if you choose to open it.
+
+    Links to other websites, such as Facebook or the Church of Scotland, take you to sites with their own privacy policies.
+- _block: text
+  heading: When you email us
+  to_confirm: false
+  body: |
+    Email links on this website open your own email program with a message to a church address. Nothing is sent until you send it yourself.
+
+    We use what you send only to reply to you, and keep it only as long as we need it for that.
+- _block: text
+  heading: Photos
+  to_confirm: false
+  body: |
+    Photos showing people appear on this website only when everyone recognisable in them has agreed. Children are never named. To have a photo taken down, email [{{contact.privacy}}](mailto:{{contact.privacy}}) and we will remove it.
+- _block: text
+  heading: The church’s records
+  to_confirm: false
+  body: |
+    Like every congregation, Kelty Kirk keeps records to run the church, such as the communion roll, baptism, marriage and funeral records, and safeguarding records. These are not kept on this website.
+
+    The church’s full privacy notice for these records is coming soon and will be published here. Until then, to ask about any information the church holds about you, email [{{contact.privacy}}](mailto:{{contact.privacy}}).
+- _block: text
+  heading: Your rights
+  to_confirm: false
+  body: |
+    You can ask to see the information we hold about you, ask us to correct it, ask us to delete it, or ask us to stop using it. You can also [complain to the Information Commissioner’s Office](https://ico.org.uk/make-a-complaint/).
+listed_under: footer
+position: 3
+description: How Kelty Kirk and its website handle personal information. The website keeps no data about visitors and sets no cookies.

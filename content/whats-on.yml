@@ -1,0 +1,173 @@
+activities:
+- _block: weekly
+  title: Sunday worship
+  kind: worship
+  this_week: true
+  day: Sunday
+  time: 11am
+  changes:
+  - date: 2026-10-04
+    note: Joint service with Cowdenbeath Trinity.
+  - date: 2026-10-11
+    note: Harvest Thanksgiving. Please bring tinned food or a donation.
+  - date: 2026-11-01
+    cancelled: true
+  - date: 2026-11-29
+    note: First Sunday of Advent.
+  - date: 2026-12-06
+    note: Joint service with the other churches in the Central Fife Cluster.
+  - date: 2026-12-13
+    cancelled: true
+  - date: 2026-12-20
+    cancelled: true
+  - date: 2026-12-27
+    cancelled: true
+- _block: monthly
+  title: Service at Benarty View
+  kind: worship
+  week: Last
+  day: Sunday
+  first_date: 2026-10-25
+  time: 3pm
+  venue: Benarty View
+  changes:
+  - date: 2026-11-29
+    cancelled: true
+  - date: 2026-12-27
+    cancelled: true
+- _block: fortnightly
+  title: Guild
+  kind: group
+  first_date: 2026-09-28
+  time: 2pm
+  changes:
+  - date: 2026-12-07
+    cancelled: true
+  - date: 2026-12-21
+    cancelled: true
+  - date: 2027-01-04
+    cancelled: true
+  - date: 2027-01-18
+    cancelled: true
+- _block: weekly
+  title: Carpet Bowls
+  kind: activity
+  day: Tuesday
+  time: 2pm
+- _block: weekly
+  title: Coffee and Chat
+  kind: social
+  day: Wednesday
+  time: 2pm
+  location: kelty-kirk-hall
+- _block: weekly
+  title: Martial Arts
+  kind: activity
+  day: Wednesday
+  time: evening
+- _block: weekly
+  title: Martial Arts
+  kind: activity
+  day: Thursday
+  time: evening
+  changes:
+  - date: 2026-12-24
+    cancelled: true
+- _block: fortnightly
+  title: M@KK Group
+  kind: group
+  first_date: 2026-10-08
+  time: 8pm
+  changes:
+  - date: 2026-12-31
+    cancelled: true
+- _block: one-off
+  title: Joint service at Trinity
+  kind: special
+  this_week: true
+  date: 2026-11-01
+  time: 10.30am
+  venue: Cowdenbeath Trinity
+- _block: one-off
+  title: A Time to Remember
+  kind: special
+  date: 2026-11-01
+  time: 3pm
+- _block: one-off
+  title: Christmas service at Benarty View
+  kind: special
+  date: 2026-12-13
+  time: 3pm
+  venue: Benarty View
+- _block: one-off
+  title: Guild Candlelight Tea
+  kind: group
+  date: 2026-12-14
+  time: 2pm
+- _block: one-off
+  title: Guild
+  kind: group
+  date: 2027-01-11
+  time: 2pm
+- _block: one-off
+  title: Guild Burns lunch
+  kind: group
+  date: 2027-01-25
+  time: 2pm
+- _block: one-off
+  title: Guild
+  kind: group
+  date: 2026-11-30
+  time: 2pm
+  topic: Christmas Crafts
+  presenter: Vanessa Gibson
+  presenter_role: local artist
+- _block: one-off
+  title: Advent Bible Study
+  kind: group
+  series: content/series/advent-bible-study.yml
+  date: 2026-11-20
+- _block: one-off
+  title: Advent Bible Study
+  kind: group
+  series: content/series/advent-bible-study.yml
+  date: 2026-11-27
+- _block: one-off
+  title: Advent Bible Study
+  kind: group
+  series: content/series/advent-bible-study.yml
+  date: 2026-12-04
+- _block: one-off
+  title: Advent Bible Study
+  kind: group
+  series: content/series/advent-bible-study.yml
+  date: 2026-12-11
+  time: 12pm
+- _block: one-off
+  title: Joint service in Beath and Cowdenbeath North Church
+  kind: worship
+  date: 2026-12-13
+  time: 11am
+  venue: Beath and Cowdenbeath North Church
+- _block: one-off
+  title: Joint service in Auchterderran Church
+  kind: worship
+  date: 2026-12-20
+  time: 10.30am
+  venue: Auchterderran Church
+- _block: one-off
+  title: Christmas Eve service
+  kind: special
+  date: 2026-12-24
+  time: 7pm
+- _block: one-off
+  title: Kingdom Brass concert
+  kind: special
+  date: 2026-12-12
+  time: 2pm
+  location: kelty-kirk-sanctuary
+- _block: one-off
+  title: Kelty Kirk Carol Service
+  kind: worship
+  date: 2026-12-27
+  time: 11am
