@@ -1891,6 +1891,7 @@ def foot():
         TO_CONFIRM.append((CURRENT_PAGE[0], CURRENT_PAGE[1], "Scottish charity number"))
     links = "".join('<li><a href="%s">%s</a></li>' % (href(s), text(title_of(s)))
                     for s in FOOTER_PAGES)
+    links += '<li><a href="sitemap.html">Site map</a></li>'
     if REPO_URL:
         links += '<li><a href="%s">About this website</a></li>' % attr(REPO_URL)
     return f'''</main>
@@ -2765,7 +2766,7 @@ for old, new in MOVED.items():
 # Only the pages built above stay public, so a page whose file was removed or
 # renamed by hand is not left reachable with out-of-date text.
 built = ({"index.html", "access-and-parking.html", "photo-gallery.html",
-          "editors-checklist.html", "404.html"}
+          "editors-checklist.html", "404.html", "sitemap.html"}
         | set(MOVED) | {href(s) for s in pages})
 for name in os.listdir(ROOT):
     if name.endswith(".html") and name not in built:
@@ -2782,21 +2783,29 @@ for name in os.listdir(IMAGES):
 whats_on_txt()
 whats_on_ics()
 
+# The site map for people: every public page by name, linked from the
+# footer. It lists itself too, as head() adds it to INDEXED.
+CURRENT_PAGE = ("Site map", "sitemap.html")
+b = head("Site map", "Every page on the Kelty Kirk website.", None, "sitemap.html")
+b += band("Site map", "Every page on the Kelty Kirk website.")
+b += '<div class="stack"><ul class="cards">%s</ul></div>' % "".join(
+    '<li><a href="%s"><span class="cards__title">%s</span></a></li>'
+    % (attr(u[len(BASE_URL):] or "index.html"), text(t))
+    for u, t in sorted(set(INDEXED), key=lambda e: (e[0] != BASE_URL, e[1].lower())))
+b += foot()
+write("sitemap.html", b)
+
 # For search engines: every page that is not noindex, and where to find that
 # list. robots.txt only counts at the root of a domain, so it takes effect
-# once the site has its own address. sitemap.xsl only styles the list for a
-# person who opens it in a browser, and kk:title gives it each page's name;
-# search engines ignore both.
-sitemap = sorted(set(INDEXED), key=lambda e: (e[0] != BASE_URL, e[1].lower()))
+# once the site has its own address. Search engines reject any tag the
+# sitemap standard does not define, so this holds addresses only.
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<?xml-stylesheet type="text/xsl" href="sitemap.xsl"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-            'xmlns:kk="https://keltykirk.org.uk/sitemap">\n'
-            + "".join("  <url><loc>%s</loc><kk:title>%s</kk:title></url>\n" % (attr(u), text(t))
-                      for u, t in sitemap)
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join("  <url><loc>%s</loc></url>\n" % attr(u)
+                      for u in sorted({u for u, _ in INDEXED}, key=lambda u: (u != BASE_URL, u)))
             + "</urlset>\n")
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
     f.write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % BASE_URL)
 
-print("built %d pages" % (len(pages) + 5))
+print("built %d pages" % (len(pages) + 6))

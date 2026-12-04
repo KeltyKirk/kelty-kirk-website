@@ -36,7 +36,7 @@ jobs:
           mkdir -p kelty-kirk-website images
           cp -- *.html styles.css kelty-kirk-website/
           cp -- whats-on.txt whats-on.ics kelty-kirk-website/ 2>/dev/null || true
-          cp -- sitemap.xml sitemap.xsl robots.txt favicon.ico apple-touch-icon.png kelty-kirk-website/
+          cp -- sitemap.xml robots.txt favicon.ico apple-touch-icon.png kelty-kirk-website/
           cp -r fonts images kelty-kirk-website/
           if [ -d files ]; then cp -r files kelty-kirk-website/; fi
           zip -qr kelty-kirk-website.zip kelty-kirk-website
