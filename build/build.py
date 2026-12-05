@@ -1954,15 +1954,16 @@ def foot():
     if not site.get("charity_number") and not CHARITY_WARNED:
         CHARITY_WARNED = True
         TO_CONFIRM.append((CURRENT_PAGE[0], CURRENT_PAGE[1], "Scottish charity number"))
+    # Two short columns, each in alphabetical order: the editors' footer
+    # pages, then the pages about the site itself.
     links = "".join('<li><a href="%s">%s</a></li>' % (href(s), text(title_of(s)))
-                    for s in FOOTER_PAGES)
-    links += '<li><a href="sitemap.html">Site map</a></li>'
-    if REPO_URL:
-        links += '<li><a href="%s">About this website</a></li>' % attr(REPO_URL)
+                    for s in sorted(FOOTER_PAGES, key=lambda s: title_of(s).lower()))
+    about = '<li><a href="%s">About this website</a></li>' % attr(REPO_URL) if REPO_URL else ""
+    about += '<li><a href="sitemap.html">Site map</a></li>'
     return f'''</main>
 <footer class="footer">
   <div class="footer__top">
-    <nav class="footer__nav" aria-label="More pages"><ul class="footer__links">{links}</ul></nav>
+    <nav class="footer__nav" aria-label="More pages"><ul class="footer__links">{links}</ul><ul class="footer__links">{about}</ul></nav>
     <address class="footer__contact">{addr}<br><a href="mailto:{attr(EMAIL)}">{text(EMAIL)}</a></address>
   </div>
   <div class="footer__base">
