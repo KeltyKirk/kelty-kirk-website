@@ -1960,15 +1960,13 @@ def foot():
         links += '<li><a href="%s">About this website</a></li>' % attr(REPO_URL)
     return f'''</main>
 <footer class="footer">
-  <div>
-    <p class="footer__legal">{text(site.get("legal_name"))}<br>
-    Scottish charity number {charity}</p>
-  </div>
-  <div class="footer__right">
-    <address>{addr}<br><a href="mailto:{attr(EMAIL)}">{text(EMAIL)}</a></address>
-    <ul class="footer__links">{links}</ul>
+  <div class="footer__top">
+    <address class="footer__contact">{addr}<br><a href="mailto:{attr(EMAIL)}">{text(EMAIL)}</a></address>
+    <nav class="footer__nav" aria-label="More pages"><ul class="footer__links">{links}</ul></nav>
     {THEME_SWITCH}
   </div>
+  <p class="footer__legal"><span>{text(site.get("legal_name"))}</span>
+    <span>Scottish charity number {charity}</span></p>
 </footer>
 </body>
 </html>

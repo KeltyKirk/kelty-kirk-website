@@ -1192,32 +1192,37 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
 .footer {
   border-top: 2px solid var(--ink);
   margin: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 0;
-  padding: clamp(2rem, 4vw, 2.75rem) 0 clamp(2.5rem, 5vw, 3.5rem);
-  display: grid;
-  gap: 2rem;
+  padding: clamp(1.75rem, 4vw, 2.5rem) 0 clamp(2rem, 4vw, 3rem);
   font-size: 1.0625rem;
   line-height: 1.75;
   color: var(--muted);
 }
 
-@media (min-width: 48rem) {
-  .footer { grid-template-columns: 1fr auto; }
-  .footer__right { text-align: right; }
+/* Address and page links sit side by side whenever both fit, so neither
+   trails under the other; the Appearance choice takes the far end. */
+.footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
 }
 
 .footer address { font-style: normal; }
 
 .footer__links {
   list-style: none;
-  margin: 0.75rem 0 0;
+  margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
 }
 
-@media (min-width: 48rem) {
-  .footer__links { justify-content: flex-end; }
+.footer__legal {
+  margin: 1.75rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
 }
 
 .footer .todo { margin-bottom: 0; }
@@ -1225,7 +1230,6 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
 /* Appearance: three plain choices in the footer, the current one marked
    by a filled pill as well as aria-pressed. */
 .theme {
-  margin: 1rem 0 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1233,7 +1237,7 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
 }
 .theme[hidden] { display: none; }
 @media (min-width: 48rem) {
-  .theme { justify-content: flex-end; }
+  .theme { margin-left: auto; }
 }
 @media print {
   .theme { display: none; }
