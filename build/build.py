@@ -1933,6 +1933,7 @@ def head(title, desc, active, path, noindex=False, base=False):
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
 {THEME_SCRIPT}
 <style>{CSS}</style>
 {SPECULATION}
