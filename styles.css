@@ -1218,8 +1218,16 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
   gap: 0 clamp(1.5rem, 4vw, 2.5rem);
 }
 
-/* The small print: legal name and charity number, with the Appearance
-   choice at the far end in the same small size. */
+/* With room for both, the links and Appearance keep the left edge and the
+   church's address and legal details line up on the right. */
+@media (min-width: 48rem) {
+  .footer__top { justify-content: space-between; }
+  .footer address { text-align: right; }
+  .footer__legal { justify-content: flex-end; }
+}
+
+/* The small print: the Appearance choice, then the legal name and charity
+   number, all at the same small size. */
 .footer__base {
   margin-top: 1.75rem;
   padding-top: 1rem;

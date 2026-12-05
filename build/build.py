@@ -1962,13 +1962,13 @@ def foot():
     return f'''</main>
 <footer class="footer">
   <div class="footer__top">
-    <address class="footer__contact">{addr}<br><a href="mailto:{attr(EMAIL)}">{text(EMAIL)}</a></address>
     <nav class="footer__nav" aria-label="More pages"><ul class="footer__links">{links}</ul></nav>
+    <address class="footer__contact">{addr}<br><a href="mailto:{attr(EMAIL)}">{text(EMAIL)}</a></address>
   </div>
   <div class="footer__base">
+    {THEME_SWITCH}
     <p class="footer__legal"><span>{text(site.get("legal_name"))}</span>
       <span>Scottish charity number {charity}</span></p>
-    {THEME_SWITCH}
   </div>
 </footer>
 </body>
