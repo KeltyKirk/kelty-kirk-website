@@ -1198,8 +1198,8 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
   color: var(--muted);
 }
 
-/* Address and page links sit side by side whenever both fit, so neither
-   trails under the other; the Appearance choice takes the far end. */
+/* Address and page links sit side by side whenever both fit, the links two
+   to a row so the list stays as short as the address beside it. */
 .footer__top {
   display: flex;
   flex-wrap: wrap;
@@ -1213,13 +1213,27 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0 clamp(1.5rem, 4vw, 2.5rem);
 }
 
-.footer__legal {
-  margin: 1.75rem 0 0;
+/* The small print: legal name and charity number, with the Appearance
+   choice at the far end in the same small size. */
+.footer__base {
+  margin-top: 1.75rem;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
   font-size: 0.9375rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer__legal {
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.5rem;
@@ -1227,35 +1241,34 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
 
 .footer .todo { margin-bottom: 0; }
 
-/* Appearance: three plain choices in the footer, the current one marked
-   by a filled pill as well as aria-pressed. */
+/* Appearance: three small text choices, the current one shown as plain
+   text rather than a link, and marked with aria-pressed. */
 .theme {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
+  align-items: baseline;
+  gap: 0 0.5rem;
 }
 .theme[hidden] { display: none; }
-@media (min-width: 48rem) {
-  .theme { margin-left: auto; }
-}
 @media print {
   .theme { display: none; }
 }
-.theme__options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.theme__options { display: flex; flex-wrap: wrap; gap: 0 0.25rem; }
 .theme button {
   font: inherit;
   color: var(--accent);
   background: none;
-  border: 2px solid var(--accent);
-  border-radius: 999px;
-  padding: 0.35rem 0.9rem;
-  min-height: 44px;
+  border: 0;
+  padding: 0.25rem 0.35rem;
+  min-height: 24px;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
   cursor: pointer;
 }
 .theme button[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: default;
 }
 
 /* ---------------------------------------------------------------- print */

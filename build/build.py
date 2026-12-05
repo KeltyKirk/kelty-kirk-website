@@ -1825,7 +1825,7 @@ THEME_SCRIPT = ('<script>try{var t=localStorage.getItem("theme");'
 # The footer's Appearance choice. Hidden until its script runs, as without
 # JavaScript it could not do anything; the device's setting still applies.
 THEME_SWITCH = '''<div class="theme" data-theme-switch hidden>
-      <span class="theme__label" id="theme-label">Appearance</span>
+      <span class="theme__label" id="theme-label">Appearance:</span>
       <div class="theme__options" role="group" aria-labelledby="theme-label">
         <button type="button" data-theme-choice="">Match device</button>
         <button type="button" data-theme-choice="light">Light</button>
@@ -1963,10 +1963,12 @@ def foot():
   <div class="footer__top">
     <address class="footer__contact">{addr}<br><a href="mailto:{attr(EMAIL)}">{text(EMAIL)}</a></address>
     <nav class="footer__nav" aria-label="More pages"><ul class="footer__links">{links}</ul></nav>
+  </div>
+  <div class="footer__base">
+    <p class="footer__legal"><span>{text(site.get("legal_name"))}</span>
+      <span>Scottish charity number {charity}</span></p>
     {THEME_SWITCH}
   </div>
-  <p class="footer__legal"><span>{text(site.get("legal_name"))}</span>
-    <span>Scottish charity number {charity}</span></p>
 </footer>
 </body>
 </html>
