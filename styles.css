@@ -53,6 +53,42 @@
   --measure: 38rem;
 }
 
+/* Dark theme: the design system's dark values. It follows the device's
+   setting unless the visitor picks Light or Dark in the footer, which sets
+   data-theme on <html>. The two blocks must stay the same. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink:      #ECEFF3;
+  --muted:    #A9B3BD;
+  --ground:   #0F1720;
+  --wash:     #1E2C3A;
+  --accent:   #9CC3E8;
+  --accent-ink: #0F1720;
+  --rule:     #3A4856;
+  --kind-worship:  #B9AEE6;
+  --kind-group:    #74C6C6;
+  --kind-social:   #E5A783;
+  --kind-activity: #8FCF9C;
+  --kind-special:  #E8A0B6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink:      #ECEFF3;
+    --muted:    #A9B3BD;
+    --ground:   #0F1720;
+    --wash:     #1E2C3A;
+    --accent:   #9CC3E8;
+    --accent-ink: #0F1720;
+    --rule:     #3A4856;
+    --kind-worship:  #B9AEE6;
+    --kind-group:    #74C6C6;
+    --kind-social:   #E5A783;
+    --kind-activity: #8FCF9C;
+    --kind-special:  #E8A0B6;
+  }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -1186,6 +1222,38 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
 
 .footer .todo { margin-bottom: 0; }
 
+/* Appearance: three plain choices in the footer, the current one marked
+   by a filled pill as well as aria-pressed. */
+.theme {
+  margin: 1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.theme[hidden] { display: none; }
+@media (min-width: 48rem) {
+  .theme { justify-content: flex-end; }
+}
+@media print {
+  .theme { display: none; }
+}
+.theme__options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.theme button {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.theme button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 /* ---------------------------------------------------------------- print */
 
 /* A visitor printing a page, most likely the calendar, needs the words on
@@ -1889,7 +1957,7 @@ fieldset.field legend { padding: 0; margin-bottom: 0.35rem; }
 .next-meeting__weekday {
   align-self: stretch;
   padding-bottom: 0.45rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
 }
 
 .next-meeting__day {

@@ -1813,12 +1813,51 @@ def parent_of(slug):
 with open(os.path.join(ROOT, "styles.css"), encoding="utf-8") as f:
     CSS = f.read()
 
-# Without an icon of its own, every visit asked the domain's root for
-# favicon.ico and got a 404. Drawn inline, so it costs no request either.
-ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-        "%3Crect width='32' height='32' rx='6' fill='%23133A5E'/%3E"
-        "%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' "
-        "text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E")
+# The tab icon is the logo's K (design/kelty-kirk-icon.png, from the design
+# system), as favicon.ico at 16 to 64px and apple-touch-icon.png at 180px.
+
+# A visitor's own choice of light or dark, set from the footer, is applied
+# before anything is drawn, so a dark page never flashes light first. With
+# no choice saved, the stylesheet follows the device's setting.
+THEME_SCRIPT = ('<script>try{var t=localStorage.getItem("theme");'
+                'if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>')
+
+# The footer's Appearance choice. Hidden until its script runs, as without
+# JavaScript it could not do anything; the device's setting still applies.
+THEME_SWITCH = '''<div class="theme" data-theme-switch hidden>
+      <span class="theme__label" id="theme-label">Appearance</span>
+      <div class="theme__options" role="group" aria-labelledby="theme-label">
+        <button type="button" data-theme-choice="">Match device</button>
+        <button type="button" data-theme-choice="light">Light</button>
+        <button type="button" data-theme-choice="dark">Dark</button>
+      </div>
+    </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var box = document.querySelector("[data-theme-switch]");
+  if (!box) { return; }
+  var buttons = box.querySelectorAll("[data-theme-choice]");
+  function show() {
+    var now = root.dataset.theme || "";
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-theme-choice") === now ? "true" : "false");
+    }
+  }
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("click", function () {
+      var choice = this.getAttribute("data-theme-choice");
+      if (choice) { root.dataset.theme = choice; } else { delete root.dataset.theme; }
+      try {
+        if (choice) { localStorage.setItem("theme", choice); } else { localStorage.removeItem("theme"); }
+      } catch (e) {}
+      show();
+    });
+  }
+  show();
+  box.hidden = false;
+})();
+</script>'''
 
 
 # Every click otherwise waits on a fresh round trip to the host before the
@@ -1890,8 +1929,10 @@ def head(title, desc, active, path, noindex=False, base=False):
 {base_tag}<title>{attr(full)}</title>
 <meta name="description" content="{attr(desc or SITE_DESCRIPTION)}">
 {robots}{social_tags}<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="{ICON}">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+{THEME_SCRIPT}
 <style>{CSS}</style>
 {SPECULATION}
 {json_ld}</head>
@@ -1926,6 +1967,7 @@ def foot():
   <div class="footer__right">
     <address>{addr}<br><a href="mailto:{attr(EMAIL)}">{text(EMAIL)}</a></address>
     <ul class="footer__links">{links}</ul>
+    {THEME_SWITCH}
   </div>
 </footer>
 </body>
