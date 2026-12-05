@@ -1,6 +1,13 @@
 welcome: Welcome to our church! You are warmly invited to come along and join us for worship and fellowship.
 photo: content/media/Kelty-kirk.webp
 photo_description: "Kelty Kirk: the stone church with its round window and spire, and inside, the sanctuary with its red carpet, pulpit and cross."
+buttons:
+- label: Who we are
+  page: content/pages/about.yml
+- label: Get in touch
+  page: content/pages/contact.yml
+week_label: This week
+week_empty: The next service will be listed here soon.
 blocks:
 - _block: questions
   heading: What to expect on a Sunday

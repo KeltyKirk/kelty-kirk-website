@@ -53,6 +53,11 @@ components:
       - name: notice
         label: Notice
         fields:
+          - name: label
+            label: Small label
+            description: Shown above the heading. For example Notice, Change of time or Closed.
+            type: string
+            default: Notice
           - name: heading
             label: Heading
             type: string
@@ -169,6 +174,16 @@ components:
             description: The name of the activity under What’s on, typed exactly as it is there. Shows its next date, and nothing if no date is coming up.
             type: string
             required: true
+          - name: lead
+            label: Words before the date
+            description: "For example: The next Guild meeting is on, or Join us next on. The date and time follow."
+            type: string
+            default: The next meeting is on
+          - name: more
+            label: Text underneath
+            description: Write a link as [text](address). Empty it to show nothing.
+            type: text
+            default: Future meetings are listed on [Groups and activities (calendar)](groups.html).
 
 content:
   - name: this-week
@@ -192,19 +207,25 @@ content:
         pattern:
           regex: "^$|^((1[0-2]|[1-9])([.:][0-5][0-9])?(am|pm)|morning|afternoon|evening)$"
           message: Write the time like 11am or 10.30am.
+      - name: headline
+        label: Line above the place
+        description: "Optional, in your own words. For example: Joint service with Cowdenbeath Trinity, Communion Sunday, or Led by the Guild. Leave empty for an ordinary Sunday."
+        type: string
       - name: venue
         label: Where
-        description: Kelty Kirk, or the other church when a joint service is held there.
+        description: Kelty Kirk, or the other church when the service is held there.
         type: string
+        default: Kelty Kirk
         required: true
       - name: address
         label: Address
         type: string
+        default: Oakfield Street, Kelty KY4 0DA
         required: true
-      - name: joint_with
-        label: Joint service with
-        description: The other church’s name, for example Cowdenbeath Trinity. Leave empty for our own service.
-        type: string
+      - name: note
+        label: Extra line
+        description: "Optional, shown under the address. For example: Please bring tins for the food bank. Write a link as [text](address)."
+        type: text
 
   - name: whats-on
     label: What’s on
@@ -352,6 +373,22 @@ content:
                     options:
                       media: sheets
                       extensions: [pdf]
+              - name: other_details
+                label: Other details
+                type: object
+                list: true
+                description: Anything the boxes above do not cover, each with its own heading, such as Age, Booking or Dress. Shown under More about this.
+                fields:
+                  - name: label
+                    label: Heading
+                    type: string
+                    required: true
+                    description: For example, Age.
+                  - name: text
+                    label: Text
+                    type: string
+                    required: true
+                    description: For example, Primary school children and up.
               - name: confirm_each_date
                 label: Confirm each date
                 type: boolean
@@ -415,6 +452,11 @@ content:
                     label: Topic
                     type: string
                     description: For a talk, what it is about, for example Christmas Crafts.
+                  - name: presenter_intro
+                    label: Words before the name
+                    type: string
+                    default: With
+                    description: "Shown before the speaker’s name. For example: With, Led by, Music from or Preacher:"
                   - name: presenter
                     label: Speaker
                     type: string
@@ -545,6 +587,22 @@ content:
                     options:
                       media: sheets
                       extensions: [pdf]
+              - name: other_details
+                label: Other details
+                type: object
+                list: true
+                description: Anything the boxes above do not cover, each with its own heading, such as Age, Booking or Dress. Shown under More about this.
+                fields:
+                  - name: label
+                    label: Heading
+                    type: string
+                    required: true
+                    description: For example, Age.
+                  - name: text
+                    label: Text
+                    type: string
+                    required: true
+                    description: For example, Primary school children and up.
               - name: confirm_each_date
                 label: Confirm each date
                 type: boolean
@@ -608,6 +666,11 @@ content:
                     label: Topic
                     type: string
                     description: For a talk, what it is about, for example Christmas Crafts.
+                  - name: presenter_intro
+                    label: Words before the name
+                    type: string
+                    default: With
+                    description: "Shown before the speaker’s name. For example: With, Led by, Music from or Preacher:"
                   - name: presenter
                     label: Speaker
                     type: string
@@ -774,6 +837,22 @@ content:
                     options:
                       media: sheets
                       extensions: [pdf]
+              - name: other_details
+                label: Other details
+                type: object
+                list: true
+                description: Anything the boxes above do not cover, each with its own heading, such as Age, Booking or Dress. Shown under More about this.
+                fields:
+                  - name: label
+                    label: Heading
+                    type: string
+                    required: true
+                    description: For example, Age.
+                  - name: text
+                    label: Text
+                    type: string
+                    required: true
+                    description: For example, Primary school children and up.
               - name: confirm_each_date
                 label: Confirm each date
                 type: boolean
@@ -837,6 +916,11 @@ content:
                     label: Topic
                     type: string
                     description: For a talk, what it is about, for example Christmas Crafts.
+                  - name: presenter_intro
+                    label: Words before the name
+                    type: string
+                    default: With
+                    description: "Shown before the speaker’s name. For example: With, Led by, Music from or Preacher:"
                   - name: presenter
                     label: Speaker
                     type: string
@@ -935,6 +1019,11 @@ content:
                 label: Topic
                 type: string
                 description: For a talk, what it is about, for example Christmas Crafts.
+              - name: presenter_intro
+                label: Words before the name
+                type: string
+                default: With
+                description: "Shown before the speaker’s name. For example: With, Led by, Music from or Preacher:"
               - name: presenter
                 label: Speaker
                 type: string
@@ -996,6 +1085,22 @@ content:
                     options:
                       media: sheets
                       extensions: [pdf]
+              - name: other_details
+                label: Other details
+                type: object
+                list: true
+                description: Anything the boxes above do not cover, each with its own heading, such as Age, Booking or Dress. Shown under More about this.
+                fields:
+                  - name: label
+                    label: Heading
+                    type: string
+                    required: true
+                    description: For example, Age.
+                  - name: text
+                    label: Text
+                    type: string
+                    required: true
+                    description: For example, Primary school children and up.
 
   - name: series
     label: Series
@@ -1101,6 +1206,22 @@ content:
             options:
               media: sheets
               extensions: [pdf]
+      - name: other_details
+        label: Other details
+        type: object
+        list: true
+        description: Anything the boxes above do not cover, each with its own heading, such as Age, Booking or Dress. Shown under More about this.
+        fields:
+          - name: label
+            label: Heading
+            type: string
+            required: true
+            description: For example, Age.
+          - name: text
+            label: Text
+            type: string
+            required: true
+            description: For example, Primary school children and up.
 
   - name: locations
     label: Places
@@ -1158,6 +1279,37 @@ content:
         description: What the photo shows, for people who cannot see it. Describe it as you would over the phone. One or two sentences. Do not start with Photo of.
         type: string
         required: true
+      - name: buttons
+        label: Buttons under the welcome
+        description: The first is solid and the rest outlined, so put the one most people need first.
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: page
+            label: Goes to a page
+            type: reference
+            options:
+              collection: pages
+              label: "{title}"
+              search: title
+          - name: url
+            label: Or goes to a web or email address
+            description: Used only when no page is chosen above. For email, type the address on its own.
+            type: string
+      - name: week_label
+        label: Name of the This week box
+        description: For example This week, or Christmas services.
+        type: string
+        default: This week
+      - name: week_empty
+        label: This week box with no service to show
+        description: Shown when This week has passed and What’s on has no service ticked for it.
+        type: string
+        default: The next service will be listed here soon.
       - name: blocks
         label: Below the This week box
         description: Buttons here are outlined, as the top of the page already has the solid one.

@@ -105,9 +105,10 @@ def change_for(a, d):
 
 
 # What one date can carry beyond the entry's usual details: a note, and the
-# topic, the presenter, a few words on who they are and an optional longer
+# topic, the words before the presenter's name (With, Led by, Music from),
+# the presenter, a few words on who they are and an optional longer
 # paragraph about them, for a talk.
-DATED_FIELDS = ("note", "topic", "presenter", "presenter_role", "presenter_about")
+DATED_FIELDS = ("note", "topic", "presenter_intro", "presenter", "presenter_role", "presenter_about")
 
 # The fuller details an entry can have for its card on the month grid, the
 # same on every date: a longer description, cost, what to bring, access,
@@ -118,7 +119,7 @@ DETAIL_FIELDS = ("description", "cost", "bring", "access", "contact", "map_link"
 # What a series (content/series/*.yml) gives each of its events. An event's
 # own value, when it has one, wins, so one date can start at another time.
 SERIES_FIELDS = ("title", "kind", "time", "ends_at", "location", "venue", "address", "hide_place", "about") \
-    + DETAIL_FIELDS + ("attachments",)
+    + DETAIL_FIELDS + ("attachments", "other_details")
 PLACE_FIELDS = ("location", "venue", "address", "map_link")
 
 
@@ -153,7 +154,20 @@ def has_more(details, sheets):
     MORE_FIELDS, or a sheet whose file exists (sheets, as found_sheets gives
     them). A sheet listed but missing does not count, so the button never
     opens on nothing."""
-    return bool(sheets) or any(details.get(k) for k in MORE_FIELDS)
+    return bool(sheets) or bool(details.get("other_details")) or any(details.get(k) for k in MORE_FIELDS)
+
+
+def other_details(items):
+    """An entry's Other details rows, each a heading the editor chose (Age,
+    Booking, Dress) and its text, as (heading, text); rows missing either
+    are dropped."""
+    out = []
+    for i in items or []:
+        if isinstance(i, dict):
+            label, value = str(i.get("label") or "").strip(), str(i.get("text") or "").strip()
+            if label and value:
+                out.append((label, value))
+    return out
 
 
 def sheet_rel(f):
@@ -287,6 +301,7 @@ def occurrences(activities, start, end):
             details = {k: str(a.get(k) or "").strip() for k in DETAIL_FIELDS}
             details["attachments"] = [f for f in (a.get("attachments") or [])
                                       if isinstance(f, dict) and f.get("file")]
+            details["other_details"] = other_details(a.get("other_details"))
             out.append(dict(per_date, details=details, date=d, time=time_s, minutes=minutes_of(parse_time(time_s)),
                             title=title, venue=a.get("venue") or "", address=a.get("address") or "",
                             hide_place=a.get("hide_place") is True,

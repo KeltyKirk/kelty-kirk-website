@@ -11,6 +11,8 @@ blocks:
 - _block: next
   heading: Next meeting
   title: Guild
+  lead: The next Guild meeting is on
+  more: Future meetings are listed on [Groups and activities (calendar)](groups.html).
 - _block: text
   heading: What a meeting is like
   to_confirm: false

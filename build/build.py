@@ -697,14 +697,31 @@ def presenter_line(o):
     return presenter
 
 
+def presenter_intro(o):
+    """The words before the presenter's name, as the editor wrote them (Led
+    by, Music from, Preacher:), or With when left empty."""
+    return (o.get("presenter_intro") or "").strip() or "With"
+
+
+def with_presenter(o):
+    """The presenter's line with its opening words: "Led by Jane Smith,
+    local artist". Empty with no presenter."""
+    presenter = presenter_line(o)
+    return "%s %s" % (presenter_intro(o), presenter) if presenter else ""
+
+
 def talk_line(o):
     """A date's topic and presenter as one short line, such as "Christmas
     Crafts, with Jane Smith, local artist", or just one of them; empty
     if it has neither. Every place that lists a talk uses this line."""
-    topic, presenter = o.get("topic") or "", presenter_line(o)
+    topic, presenter = o.get("topic") or "", with_presenter(o)
     if topic and presenter:
-        return "%s, with %s" % (topic, presenter)
-    return topic or ("With %s" % presenter if presenter else "")
+        # Mid-sentence, so "Led by" reads "led by"; a capital that is part
+        # of a word in capitals (BB, Rev) is left alone.
+        if presenter[1:2].islower():
+            presenter = presenter[:1].lower() + presenter[1:]
+        return "%s, %s" % (topic, presenter)
+    return topic or presenter
 
 
 def presenter_bio(o):
@@ -964,6 +981,7 @@ def more_label_html(o, details):
     for k, label in (("bring", "What to bring"), ("access", "Access"), ("contact", "Who to ask")):
         if details.get(k):
             bits.append(label)
+    bits += [label for label, _ in details.get("other_details") or []]
     bits = bits[:3]
     return ('<span class="cal__cardmorename">More about this%s</span>'
             '<span class="cal__cardmorepeek">%s</span>' % (CHEVRON, ", ".join(text(b) for b in bits)))
@@ -998,9 +1016,10 @@ def card_more_html(o, details, level):
     for para in [p.strip() for p in (details.get("description") or "").split("\n\n") if p.strip()]:
         parts.append('<p class="cal__fulldesc">%s</p>' % text(para))
     parts.append(series_dates_html(o, level))
-    facts =[(label, details.get(k)) for k, label in (("cost", "Cost"), ("bring", "What to bring"),
-                                                      ("access", "Access"), ("contact", "Who to ask"))]
-    rows = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (label, text(v)) for label, v in facts if v)
+    facts = [(label, details.get(k)) for k, label in (("cost", "Cost"), ("bring", "What to bring"),
+                                                       ("access", "Access"), ("contact", "Who to ask"))]
+    facts += list(details.get("other_details") or [])
+    rows = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (text(label), text(v)) for label, v in facts if v)
     if rows:
         parts.append('<dl class="cal__fullfacts">%s</dl>' % rows)
     files = sheets(details)
@@ -1659,9 +1678,13 @@ def this_week_source(week):
     What's on, tagged so the home page knows which shape it has, else None
     when neither gives anything to show."""
     if week.get("date") and as_date(week["date"]) >= TODAY:
+        # A file saved before the headline could be written in full has only
+        # the other church's name, under joint_with.
+        joint = (week.get("joint_with") or "").strip()
+        headline = (week.get("headline") or "").strip() or ("Joint service with %s" % joint if joint else "")
         return {"source": "file", "date": as_date(week["date"]), "time": week.get("time"),
                "venue": week.get("venue"), "address": week.get("address"),
-               "joint": (week.get("joint_with") or "").strip()}
+               "headline": headline, "note": (week.get("note") or "").strip()}
     occ = week_fallback()
     if not occ:
         return None
@@ -1980,9 +2003,10 @@ def link_target(b):
 
 
 def notice(b):
-    return ('<aside class="notice" data-show-until="%s"><p class="notice__label">Notice</p>'
+    label = (b.get("label") or "").strip() or "Notice"
+    return ('<aside class="notice" data-show-until="%s"><p class="notice__label">%s</p>'
             '<h2>%s</h2><div class="notice__body">%s</div></aside>'
-            % (as_date(b["until"]).isoformat(), text(b.get("heading")), md(b.get("body"))))
+            % (as_date(b["until"]).isoformat(), text(label), text(b.get("heading")), md(b.get("body"))))
 
 
 # The daily build takes a notice off once its date passes, but GitHub stops
@@ -2237,15 +2261,25 @@ def next_meeting_html(b):
             '<span class="next-meeting__day">%d</span>'
             '<span class="next-meeting__month">%s</span></div>'
             % (d.strftime("%A"), d.day, d.strftime("%B")))
+    # The words around the date are the editor's, with the old fixed wording
+    # kept for a block saved before they could be changed. An emptied
+    # "Text underneath" means none.
+    lead = (b.get("lead") or "").strip() or "The next %s meeting is on" % title
+    more = b.get("more")
+    if more is None:
+        more = NEXT_MEETING_MORE
+    more = str(more).strip()
     return ('<section class="row next-meeting"><h2>%s</h2><div class="row__body">'
             '<div class="next-meeting__card">%s<div class="next-meeting__text">'
-            '<p class="next-meeting__when">The next %s meeting is on <strong>%s</strong>.</p>'
-            '%s'
-            '<p class="next-meeting__more">Future meetings are listed on '
-            '<a href="groups.html">Groups and activities (calendar)</a>.</p>'
+            '<p class="next-meeting__when">%s <strong>%s</strong>.</p>'
+            '%s%s'
             '</div></div></div></section>'
-            % (text(b.get("heading") or "Next meeting"), tile, text(title), when,
-               next_meeting_talk(o)))
+            % (text(b.get("heading") or "Next meeting"), tile, text(lead), when,
+               next_meeting_talk(o),
+               '<p class="next-meeting__more">%s</p>' % md_inline(more) if more else ""))
+
+
+NEXT_MEETING_MORE = "Future meetings are listed on [Groups and activities (calendar)](groups.html)."
 
 
 def next_meeting_talk(o):
@@ -2258,7 +2292,7 @@ def next_meeting_talk(o):
     if o["topic"]:
         out.append('<p class="next-meeting__topic">Topic: <strong>%s</strong></p>' % text(o["topic"]))
     if o["presenter"]:
-        out.append('<p class="next-meeting__presenter">With %s</p>' % text(presenter_line(o)))
+        out.append('<p class="next-meeting__presenter">%s</p>' % text(with_presenter(o)))
     if presenter_bio(o):
         out.append('<p class="next-meeting__bio">%s</p>' % text(presenter_bio(o)))
     return "".join(out)
@@ -2332,13 +2366,14 @@ box_time = parse_time(box["time"]) if box else None
 preview = week_preview(box["date"] if box else None, box_time)
 
 if box is None:
-    week_box = '<p class="week__where">The next service will be listed here soon.</p>'
+    week_box = '<p class="week__where">%s</p>' % text(
+        (home.get("week_empty") or "").strip() or "The next service will be listed here soon.")
 elif box["source"] == "file":
-    joint = box["joint"]
     week_box = (
         f'<p class="week__date">{longdate(box["date"])} <span class="week__time">{text(box["time"])}</span></p>'
-        + ('<p class="week__joint">Joint service with %s</p>' % text(joint) if joint else "")
+        + ('<p class="week__joint">%s</p>' % text(box["headline"]) if box["headline"] else "")
         + f'<p class="week__where"><strong>{text(box["venue"])}</strong>{text(box["address"])}</p>'
+        + ('<p class="week__note">%s</p>' % md_inline(box["note"]) if box["note"] else "")
         + f'<p class="week__updated">Updated {longdate(last_changed("this-week.yml"))}</p>')
 else:  # "whats-on": the fallback occurrence from What's on
     note = box["note"]
@@ -2362,23 +2397,31 @@ if preview:
     # .week:has(.week__coming) in styles.css.
     coming_up = '<div class="week__coming" data-preview>%s</div>' % coming_up + PREVIEW_SCRIPT
 
+# The buttons under the welcome, first solid and the rest outlined. A
+# home.yml saved before they could be edited has none, and gets the two the
+# page always had.
+HERO_BUTTONS = [{"label": "Who we are", "url": "about.html"},
+                {"label": "Get in touch", "url": "contact.html"}]
+_hero = [b for b in (home.get("buttons") if "buttons" in home else HERO_BUTTONS) or []
+         if isinstance(b, dict) and (b.get("label") or "").strip() and link_target(b)]
+hero_buttons = ('<div class="hero__actions">%s</div>' % "".join(
+    '<a class="button%s" href="%s">%s</a>' % (" button--ghost" if i else "", attr(link_target(b)), text(b["label"]))
+    for i, b in enumerate(_hero))) if _hero else ""
+
 body = head(SITE_NAME, home.get("description"), None, "index.html")
 body += f'''<div class="hero">
   <div class="hero__text">
     <h1 class="hero__name">{text(SITE_NAME)}</h1>
     <p class="hero__addr">{text(ADDR_ONE)}</p>
     <p class="welcome">{text(home.get("welcome"))}</p>
-    <div class="hero__actions">
-      <a class="button" href="about.html">Who we are</a>
-      <a class="button button--ghost" href="contact.html">Get in touch</a>
-    </div>
+    {hero_buttons}
   </div>
   <img class="hero__img" fetchpriority="high" src="{photo}" alt="{attr(home.get("photo_description"))}" width="{pw}" height="{ph}">
 </div>
 <div class="split">
   <aside class="week" aria-labelledby="week-h">
     <div class="week__main">
-      <p class="week__label" id="week-h">This week</p>
+      <p class="week__label" id="week-h">{text((home.get("week_label") or "").strip() or "This week")}</p>
       {week_box}
     </div>
     {coming_up}
@@ -2386,7 +2429,7 @@ body += f'''<div class="hero">
 </div>
 '''
 # The hero already carries the page's solid button.
-body += blocks(home.get("blocks"), solid_used=True, home=True)
+body += blocks(home.get("blocks"), solid_used=bool(_hero), home=True)
 body += foot()
 write("index.html", body)
 
