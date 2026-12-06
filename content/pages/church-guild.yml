@@ -1,38 +1,60 @@
 title: Kelty Church Guild
-intro: ''
 blocks:
-- _block: text
-  heading: About the Guild
-  to_confirm: false
-  body: |
-    The Kelty Church Guild is part of the [Church of Scotland Guild](https://churchofscotland.org.uk/serve/the-guild/about-us), the national Guild of the Church of Scotland. The Church of Scotland Guild is one of the largest voluntary organisations in Scotland. All are welcome, both women and men, and you do not need to be a member of the church to join.
+  - heading: About the Guild
+    to_confirm: false
+    body: >-
+      The Kelty Church Guild is part of the [Church of Scotland
+      Guild](https://churchofscotland.org.uk/serve/the-guild/about-us), the
+      national Guild of the Church of Scotland. The Church of Scotland Guild is
+      one of the largest voluntary organisations in Scotland. All are welcome,
+      both women and men, and you do not need to be a member of the church to
+      join.
 
-    We usually meet every other Monday afternoon, from 2pm until about 4pm, in the church sanctuary. Visitors are always welcome.
-- _block: next
-  heading: Next meeting
-  title: Guild
-  lead: The next Guild meeting is on
-  more: Future meetings are listed on [Groups and activities (calendar)](groups.html).
-- _block: text
-  heading: What a meeting is like
-  to_confirm: false
-  body: |
-    We start each meeting with prayer, then listen to a guest speaker on a topic of interest. The topics vary widely. Some of our guest speakers come from the charities the Guild supports. There is an opportunity to ask questions afterwards, and tea, coffee and cakes are served at the end.
-- _block: text
-  heading: Through the year
-  to_confirm: false
-  body: |
-    The Guild also holds events from time to time, such as a Daffodil Tea that raises money for its projects, and an outing with the Coffee and Chat group.
 
-    Guild members lead Sunday worship in the Kirk on about three Sundays a year.
-- _block: text
-  heading: Joining
-  to_confirm: false
-  body: |
-    You can come along to any meeting to find out more about the Guild and how to join.
+      We usually meet every other Monday afternoon, from 2pm until about 4pm, in
+      the church. Visitors are always welcome.
+    _block: text
+  - heading: Next meeting
+    title: Guild
+    lead: The next Guild meeting is on
+    more: >-
+      Future meetings are listed on [Groups and activities
+      (calendar)](groups.html).
+    _block: next
+  - heading: What a meeting is like
+    to_confirm: false
+    body: >
+      We start each meeting with prayer, then listen to a guest speaker on a
+      topic of interest. The topics vary widely. Some of our guest speakers come
+      from the charities the Guild supports. There is an opportunity to ask
+      questions afterwards, and tea, coffee and cakes are served at the end.
+    _block: text
+  - heading: Through the year
+    to_confirm: false
+    body: >
+      The Guild also holds events from time to time, such as a Daffodil Tea that
+      raises money for its projects, and an outing with the Coffee and Chat
+      group.
 
-    For further enquiries, email [{{contact.guild}}](mailto:{{contact.guild}}).
+
+      Guild members lead Sunday worship in the Kirk on about three Sundays a
+      year.
+    _block: text
+  - heading: Joining
+    to_confirm: false
+    body: >
+      You can come along to any meeting to find out more about the Guild and how
+      to join.
+
+
+      For further enquiries, email
+      [{{contact.guild}}](mailto:{{contact.guild}}).
+    _block: text
+parked: false
+chapter_list: false
 listed_under: community
 position: 3
 card: The Kelty Church Guild, when it meets and how to join.
-description: The Kelty Church Guild at Kelty Kirk, part of the Church of Scotland Guild, when it meets and how to join.
+description: >-
+  The Kelty Church Guild at Kelty Kirk, part of the Church of Scotland Guild,
+  when it meets and how to join.
