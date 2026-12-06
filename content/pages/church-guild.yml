@@ -50,6 +50,12 @@ blocks:
       For further enquiries, email
       [{{contact.guild}}](mailto:{{contact.guild}}).
     _block: text
+  - heading: On Facebook
+    to_confirm: false
+    body: >-
+      News from the Guild across Scotland is posted on the [Church of Scotland
+      Guild on Facebook](https://www.facebook.com/cofsguild).
+    _block: text
 parked: false
 chapter_list: false
 listed_under: community
