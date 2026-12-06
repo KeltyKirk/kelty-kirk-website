@@ -16,10 +16,7 @@ and we run a charity shop on Main Street.
 
 Kelty Church of Scotland is a Scottish charity, number SC011004.
 
-## About this website
-
-This is where our website lives. Church volunteers keep it up to date, and
-every change they make is saved here.
+## Local copies of the site
 
 To download your own copy of the site, get `kelty-kirk-website.zip` from the
 latest release under **Releases**, unzip it and open `index.html`.
