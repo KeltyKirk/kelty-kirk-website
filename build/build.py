@@ -1817,8 +1817,9 @@ with open(os.path.join(ROOT, "styles.css"), encoding="utf-8") as f:
     CSS = f.read()
 
 # The tab icon is the logo without the cross (design/kelty-kirk-logo-no-cross.png,
-# from the design system), as favicon.ico at 16 to 64px and
-# apple-touch-icon.png at 180px.
+# from the design system), on white and small enough to sit whole inside the
+# circle Google crops search-result icons to, as favicon.ico at 16 to 64px
+# and apple-touch-icon.png at 180px.
 
 # A visitor's own choice of light or dark, set from the footer, is applied
 # before anything is drawn, so a dark page never flashes light first. With
