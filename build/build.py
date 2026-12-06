@@ -1953,10 +1953,14 @@ def head(title, desc, active, path, noindex=False, base=False):
         '<meta property="og:description" content="{desc}">\n'
         '<meta property="og:url" content="{url}">\n'
         '<meta property="og:image" content="{image}">\n'
+        '<meta property="og:image:type" content="image/jpeg">\n'
+        '<meta property="og:image:width" content="{imagew}">\n'
+        '<meta property="og:image:height" content="{imageh}">\n'
         '<meta property="og:image:alt" content="{imagealt}">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
     ).format(url=attr(page_url), site=attr(SITE_NAME), title=attr(full), desc=attr(social),
-             image=attr(SHARE_IMAGE_URL), imagealt=attr(SHARE_ALT))
+             image=attr(SHARE_IMAGE_URL), imagealt=attr(SHARE_ALT),
+             imagew=SHARE_SIZE[0], imageh=SHARE_SIZE[1])
     base_tag = '<base href="%s">\n' % attr(BASE_URL) if base else ""
     json_ld = ('<script type="application/ld+json">\n%s\n</script>\n' % church_json_ld()
                if path == "index.html" else "")
