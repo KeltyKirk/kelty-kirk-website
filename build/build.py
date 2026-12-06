@@ -1861,6 +1861,34 @@ THEME_SWITCH = '''<div class="theme" data-theme-switch hidden>
 </script>'''
 
 
+# On a phone the main menu folds behind a Menu button. The button stays
+# hidden until this script runs, so without JavaScript the menu is simply
+# shown in full. It runs straight after the header, before the page is
+# drawn, so the menu never shows open and then snaps shut.
+MENU_SCRIPT = '''<script>
+(function () {
+  var head = document.querySelector(".masthead");
+  var button = head && head.querySelector(".menu-button");
+  if (!button) { return; }
+  function set(open) {
+    head.classList.toggle("masthead--open", open);
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  button.addEventListener("click", function () {
+    set(button.getAttribute("aria-expanded") !== "true");
+  });
+  head.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+      set(false);
+      button.focus();
+    }
+  });
+  head.classList.add("masthead--js");
+  button.hidden = false;
+})();
+</script>'''
+
+
 # Every click otherwise waits on a fresh round trip to the host before the
 # next page can even start drawing. Chrome and Edge render a page in the
 # background once a pointer rests on its link (or a finger goes down), so
@@ -1942,8 +1970,10 @@ def head(title, desc, active, path, noindex=False, base=False):
 <a class="skip" href="#main">Skip to the main content</a>
 <header class="masthead">
   <a class="wordmark" href="index.html">{text(SITE_NAME)}</a>
-  <nav aria-label="Main"><ul>{nav}</ul></nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="menu-button__icon" aria-hidden="true"></span>Menu</button>
+  <nav id="menu" aria-label="Main"><ul>{nav}</ul></nav>
 </header>
+{MENU_SCRIPT}
 <main id="main" tabindex="-1">
 '''
 

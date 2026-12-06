@@ -169,6 +169,78 @@ main:focus { outline: none; }
   font-weight: 500;
 }
 
+/* On a phone the menu folds behind a Menu button. Its script adds
+   masthead--js; without it the menu stays open as above. */
+.menu-button { display: none; }
+
+@media (max-width: 47.9375rem) {
+  .masthead--js .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    font: inherit;
+    font-weight: 500;
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 0.25rem;
+    cursor: pointer;
+  }
+  .masthead--js .menu-button:hover { border-color: var(--ink); }
+
+  /* Three bars, turning to a cross while the menu is open. */
+  .menu-button__icon,
+  .menu-button__icon::before,
+  .menu-button__icon::after {
+    display: block;
+    width: 1.1rem;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .menu-button__icon { position: relative; }
+  .menu-button__icon::before,
+  .menu-button__icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .menu-button__icon::before { top: -6px; }
+  .menu-button__icon::after { top: 6px; }
+  .masthead--open .menu-button__icon { background-color: transparent; }
+  .masthead--open .menu-button__icon::before { transform: translateY(6px) rotate(45deg); }
+  .masthead--open .menu-button__icon::after { transform: translateY(-6px) rotate(-45deg); }
+
+  .masthead--js nav { display: none; flex-basis: 100%; }
+  .masthead--open nav { display: block; }
+  .masthead--js nav ul { flex-direction: column; gap: 0; }
+  .masthead--js nav li + li { border-top: 1px solid var(--rule); }
+  .masthead--js nav a {
+    display: block;
+    padding: 0.8rem 0;
+    border-bottom: 0;
+  }
+  .masthead--js nav a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-button__icon,
+  .menu-button__icon::before,
+  .menu-button__icon::after { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .menu-button__icon,
+  .menu-button__icon::before,
+  .menu-button__icon::after { background: CanvasText; }
+  .masthead--open .menu-button__icon { background: transparent; }
+}
+
 /* ---------------------------------------------------------------- home hero */
 
 .hero { background: var(--wash); }
@@ -1287,7 +1359,7 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
 /* A visitor printing a page, most likely the calendar, needs the words on
    paper, not the site's chrome or an interactive map placeholder. */
 @media print {
-  .skip, .masthead nav, .map__load, .map__note { display: none; }
+  .skip, .masthead nav, .menu-button, .map__load, .map__note { display: none !important; }
   * { background: #fff !important; color: #000 !important; box-shadow: none !important; }
   a { color: #000; text-decoration: underline; }
 }
