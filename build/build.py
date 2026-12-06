@@ -46,6 +46,9 @@ BASE_URL = os.environ.get("SITE_URL") or "https://keltykirk.org.uk/"
 if not BASE_URL.endswith("/"):
     BASE_URL += "/"
 
+# Set by the publishing workflow only: see the end of this file.
+CLEAN_URLS = os.environ.get("CLEAN_URLS") == "1"
+
 NAV = [
     ("about.html", "About us"),
     ("access-and-parking.html", "Access and parking"),
@@ -1899,10 +1902,16 @@ MENU_SCRIPT = '''<script>
 # next step and each is only a few kilobytes compressed. Other browsers
 # ignore all of this.
 SPECULATION = ('<script type="speculationrules">'
-               '{"prerender": [{"where": {"href_matches": "*.html"}, "eagerness": "moderate"}],'
-               ' "prefetch": [{"where": {"href_matches": "*.html"}, "eagerness": "moderate"},'
+               '{"prerender": [{"where": %s, "eagerness": "moderate"}],'
+               ' "prefetch": [{"where": %s, "eagerness": "moderate"},'
                ' {"where": {"selector_matches": ".masthead a"}, "eagerness": "eager"}]}'
                '</script>')
+# Which links count as this site's pages: those ending .html, or on the live
+# site any address here with no "." in it, so files such as the calendar
+# download are never fetched in advance.
+PAGE_LINKS = ('{"and": [{"href_matches": "*"}, {"not": {"href_matches": "*.*"}}]}'
+              if CLEAN_URLS else '{"href_matches": "*.html"}')
+SPECULATION %= (PAGE_LINKS, PAGE_LINKS)
 
 
 # Every page head() writes without noindex, with its title, for sitemap.xml.
@@ -2925,5 +2934,34 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n"
             + "</urlset>\n")
 with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
     f.write("User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % BASE_URL)
+
+# On the live site, links leave off ".html": GitHub Pages serves about.html
+# at /about, and the old .html addresses still work, so links shared before
+# keep arriving. The workflow that publishes the site turns this on. The
+# download copy is opened straight from a computer, with no web server to
+# add the ".html" back, so it keeps the full file names.
+if CLEAN_URLS:
+    names = sorted((n[:-len(".html")] for n in os.listdir(ROOT) if n.endswith(".html")),
+                   key=len, reverse=True)
+    # A page's name, as a whole link or the start of one: just after a quote,
+    # an "=" (as in a redirect's url=), the site's own address or a tag (the
+    # moved-page notice), and ending at a quote, "#", "?" or "<". Other
+    # sites' .html links are left alone.
+    page_link = re.compile(r"""(["'=>]|%s)(%s)\.html(?=["'#?<])"""
+                           % (re.escape(BASE_URL), "|".join(map(re.escape, names))))
+
+    def clean(m):
+        if m.group(2) != "index":
+            return m.group(1) + m.group(2)
+        return m.group(1) if m.group(1) == BASE_URL else m.group(1) + "./"
+
+    for name in os.listdir(ROOT):
+        if name.endswith(".html") or name == "sitemap.xml":
+            path = os.path.join(ROOT, name)
+            with open(path, encoding="utf-8") as f:
+                body = f.read()
+            with open(path, "w", encoding="utf-8",
+                      newline="\n" if name == "sitemap.xml" else None) as f:
+                f.write(page_link.sub(clean, body))
 
 print("built %d pages" % (len(pages) + 6))

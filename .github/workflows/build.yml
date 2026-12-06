@@ -53,6 +53,9 @@ jobs:
       - run: python build/build.py
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Links without ".html" on the live site. Not for the download copy
+          # (release.yml), which is opened without a web server.
+          CLEAN_URLS: "1"
 
       # Only what the pages load is published, not the content files or the
       # build script, plus sitemap.xml and robots.txt for search engines.
