@@ -66,7 +66,7 @@ jobs:
           mkdir -p _site images
           cp -- *.html styles.css _site/
           cp -- whats-on.txt whats-on.ics _site/ 2>/dev/null || true
-          cp -- sitemap.xml robots.txt favicon.ico apple-touch-icon.png _site/
+          cp -- sitemap.xml robots.txt favicon.ico apple-touch-icon.png logo.png _site/
           cp -r fonts images _site/
           if [ -d files ]; then cp -r files _site/; fi
 
