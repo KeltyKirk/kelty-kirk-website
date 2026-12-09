@@ -61,15 +61,29 @@ activities:
   time: 2pm
   location: kelty-kirk-hall
 - _block: weekly
-  title: Martial Arts
+  title: Martial Arts (kids)
   kind: activity
   day: Wednesday
-  time: evening
+  time: 6pm
+  ends_at: 7pm
+  location: kelty-kirk-hall
+  about: Kuk Sool Won of Kelty. Contact 07915 699110.
+- _block: weekly
+  title: Martial Arts (adults)
+  kind: activity
+  day: Wednesday
+  time: 7pm
+  ends_at: 8pm
+  location: kelty-kirk-hall
+  about: Kuk Sool Won of Kelty. Contact 07915 699110.
 - _block: weekly
   title: Martial Arts
   kind: activity
   day: Thursday
-  time: evening
+  time: 7pm
+  ends_at: 9pm
+  location: kelty-kirk-hall
+  about: Kuk Sool Won of Kelty. Adults, with advanced kids welcome from 7pm to 8pm. Contact 07915 699110.
   changes:
   - date: 2026-12-24
     cancelled: true

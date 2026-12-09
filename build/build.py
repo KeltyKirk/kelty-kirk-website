@@ -1574,12 +1574,12 @@ def pick_section():
     return pick.section_html(SITE_NAME, TODAY, CAL_END, acts, events, kinds)
 
 
-# Eight is what the panel beside the This week box has room for on one line
-# each, enough for an ordinary week. The extra four beyond that are rendered hidden and
+# Five keeps the panel beside the This week box short; the full list is one
+# click away on the calendar page. The extra four beyond that are rendered hidden and
 # only exist so the preview script has same-day occurrences in reserve to
 # reveal as earlier ones pass, rather than the list shrinking sharply as the
-# day goes on; a visitor with no JS never sees more than eight.
-PREVIEW_SHOWN = 8
+# day goes on; a visitor with no JS never sees more than five.
+PREVIEW_SHOWN = 5
 PREVIEW_BUFFER = 4
 
 
@@ -1620,7 +1620,7 @@ PREVIEW_SCRIPT = '''<script>
 (function () {
   var panel = document.querySelector("[data-preview]");
   if (!panel) return;
-  var SHOWN = 8;
+  var SHOWN = ''' + str(PREVIEW_SHOWN) + ''';
 ''' + JS_UK_DATE_HELPERS + '''
   function dayWord(iso, todayIso, tomorrowIso) {
     if (iso === todayIso) return "Today";
