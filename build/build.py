@@ -1598,16 +1598,16 @@ def preview_line(o, extra=False):
     home page's preview script can drop it once it is over and relabel its
     day word (kept in its own span for that) without a rebuild. extra=True is
     for the reserve items beyond PREVIEW_SHOWN: hidden so a visitor with no
-    JS never sees them, kept only for the script to reveal as room allows."""
-    venue = shown_venue(o["title"], o["venue"])
+    JS never sees them, kept only for the script to reveal as room allows.
+    The place is left off to keep each line short; the calendar page has it."""
     day = {TODAY: "Today", TODAY + datetime.timedelta(days=1): "Tomorrow"}.get(o["date"], o["date"].strftime("%A"))
     note = "".join(" · %s" % text(p) for p in (o["note"], talk_line(o)) if p)
     until = preview_until(o["time"], o["ends_at"])
     until_attr = ' data-until="%02d:%02d"' % until if until else ""
-    return '<li class="kind--%s" data-date="%s"%s%s>%s<span data-day>%s</span>, %s: <strong>%s</strong>%s%s</li>' % (
+    return '<li class="kind--%s" data-date="%s"%s%s>%s<span data-day>%s</span>, %s: <strong>%s</strong>%s</li>' % (
         o["kind"], o["date"].isoformat(), until_attr, " hidden" if extra else "",
         kind_icon_html(o["kind"]), text(day), text(time_range_label(o["time"], o["ends_at"])),
-        text(o["title"]), ", at %s" % text(venue) if venue else "", note)
+        text(o["title"]), note)
 
 
 # Progressive enhancement only: the server-rendered list already reads
