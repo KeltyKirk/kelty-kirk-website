@@ -59,7 +59,7 @@ NAV = [
 ]
 
 # Pages in the main menu. Their place is fixed here, whatever their own
-# "listed_under" says, so the menu stays at six items.
+# "listed_under" says, so the menu stays at these six items after Home.
 MENU_PAGES = ["about", "community", "weddings-baptisms-funerals", "contact"]
 
 # Section landing pages list their children as cards, unless the page has its
@@ -1827,6 +1827,13 @@ with open(os.path.join(ROOT, "styles.css"), encoding="utf-8") as f:
 # search-result icons to, as favicon.ico at 16 to 64px and
 # apple-touch-icon.png at 180px.
 
+# The same emblem leads the name at the top of every page, drawn inline so it
+# costs no extra request. It is hidden from screen readers: the name beside
+# it already says where the link goes.
+with open(os.path.join(ROOT, "design", "kelty-kirk-logo.svg"), encoding="utf-8") as f:
+    EMBLEM = f.read().strip().replace(
+        "<svg ", '<svg class="wordmark__emblem" aria-hidden="true" focusable="false" ', 1)
+
 # A visitor's own choice of light or dark, set from the footer, is applied
 # before anything is drawn, so a dark page never flashes light first. With
 # no choice saved, the stylesheet follows the device's setting.
@@ -1939,10 +1946,14 @@ def head(title, desc, active, path, noindex=False, base=False):
         full = title
     else:
         full = "%s | %s" % (title, SITE_NAME)
+    # Home leads the menu on every page, the home page included, where it is
+    # marked as the current page like any other. Not everyone knows the name
+    # at the top goes home, and a menu that changes from page to page is
+    # harder to learn than one that never moves.
     nav = "".join(
         '<li><a href="%s"%s>%s</a></li>'
         % (href, ' aria-current="page"' if href == active else "", label)
-        for href, label in NAV)
+        for href, label in [("index.html", "Home")] + NAV)
     robots = '<meta name="robots" content="noindex, nofollow">\n' if noindex else ""
     page_url = BASE_URL if path == "index.html" else BASE_URL + path
     if not noindex:
@@ -1989,7 +2000,7 @@ def head(title, desc, active, path, noindex=False, base=False):
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
 <header class="masthead">
-  <a class="wordmark" href="index.html">{text(SITE_NAME)}</a>
+  <a class="wordmark" href="index.html">{EMBLEM}<span>{text(SITE_NAME)}</span></a>
   <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="menu-button__icon" aria-hidden="true"></span>Menu</button>
   <nav id="menu" aria-label="Main"><ul>{nav}</ul></nav>
 </header>
@@ -2503,7 +2514,7 @@ hero_buttons = ('<div class="hero__actions">%s</div>' % "".join(
     '<a class="button%s" href="%s">%s</a>' % (" button--ghost" if i else "", attr(link_target(b)), text(b["label"]))
     for i, b in enumerate(_hero))) if _hero else ""
 
-body = head(SITE_NAME, home.get("description"), None, "index.html")
+body = head(SITE_NAME, home.get("description"), "index.html", "index.html")
 body += f'''<div class="hero">
   <div class="hero__text">
     <h1 class="hero__name">{text(SITE_NAME)}</h1>

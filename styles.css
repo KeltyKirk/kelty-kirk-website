@@ -141,11 +141,25 @@ main:focus { outline: none; }
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: var(--step-1);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
   text-decoration: none;
+}
+.wordmark__emblem {
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 0.15em;
+}
+.wordmark:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
 .masthead nav ul {
