@@ -160,12 +160,14 @@ activities:
 - _block: one-off
   title: Joint service in Beath and Cowdenbeath North Church
   kind: worship
+  this_week: true
   date: 2026-12-13
   time: 11am
   venue: Beath and Cowdenbeath North Church
 - _block: one-off
   title: Joint service in Auchterderran Church
   kind: worship
+  this_week: true
   date: 2026-12-20
   time: 10.30am
   venue: Auchterderran Church
@@ -183,5 +185,6 @@ activities:
 - _block: one-off
   title: Kelty Kirk Carol Service
   kind: worship
+  this_week: true
   date: 2026-12-27
   time: 11am
