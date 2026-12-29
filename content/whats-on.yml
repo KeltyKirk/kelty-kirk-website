@@ -52,17 +52,26 @@ activities:
 - _block: weekly
   title: Carpet Bowls
   kind: activity
+  pauses:
+  - from: 2026-12-29
+    to: 2027-01-03
   day: Tuesday
   time: 2pm
 - _block: weekly
   title: Coffee and Chat
   kind: social
+  pauses:
+  - from: 2026-12-29
+    to: 2027-01-03
   day: Wednesday
   time: 2pm
   location: kelty-kirk-hall
 - _block: weekly
   title: Martial Arts (kids)
   kind: activity
+  pauses:
+  - from: 2026-12-29
+    to: 2027-01-03
   day: Wednesday
   time: 6pm
   ends_at: 7pm
@@ -71,6 +80,9 @@ activities:
 - _block: weekly
   title: Martial Arts (adults)
   kind: activity
+  pauses:
+  - from: 2026-12-29
+    to: 2027-01-03
   day: Wednesday
   time: 7pm
   ends_at: 8pm
@@ -79,6 +91,9 @@ activities:
 - _block: weekly
   title: Martial Arts
   kind: activity
+  pauses:
+  - from: 2026-12-29
+    to: 2027-01-03
   day: Thursday
   time: 7pm
   ends_at: 9pm
@@ -90,6 +105,9 @@ activities:
 - _block: fortnightly
   title: M@KK Group
   kind: group
+  pauses:
+  - from: 2026-12-29
+    to: 2027-01-03
   first_date: 2026-10-08
   time: 8pm
   changes:
