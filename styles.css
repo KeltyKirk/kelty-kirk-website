@@ -1327,7 +1327,7 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
   margin-top: 1.75rem;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1812,7 +1812,7 @@ body:has(main > .expect:last-child) .footer { border-top: 0; margin-top: 0; }
   padding: 0 0.4rem;
   border: 1px solid var(--rule);
   border-radius: 0.3rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
