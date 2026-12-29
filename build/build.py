@@ -2475,6 +2475,19 @@ box = this_week_source(week)
 box_time = parse_time(box["time"]) if box else None
 preview = week_preview(box["date"] if box else None, box_time)
 
+# A link to the Watch online page when the service is at Kelty Kirk, the
+# only place it is livestreamed from. Left off when that page is parked.
+WATCH_SLUG = "watch-online" if "watch-online" in pages else None
+
+
+def watch_line(b):
+    venue = (b["venue"] or "").strip().lower()
+    if not WATCH_SLUG or venue not in ("", SITE_NAME.lower()):
+        return ""
+    return ('<p class="week__watch">Can’t be there? <a href="%s">Watch online</a></p>'
+            % attr(href(WATCH_SLUG)))
+
+
 if box is None:
     week_box = '<p class="week__where">%s</p>' % text(
         (home.get("week_empty") or "").strip() or "The next service will be listed here soon.")
@@ -2484,6 +2497,7 @@ elif box["source"] == "file":
         + ('<p class="week__joint">%s</p>' % text(box["headline"]) if box["headline"] else "")
         + f'<p class="week__where"><strong>{text(box["venue"])}</strong>{text(box["address"])}</p>'
         + ('<p class="week__note">%s</p>' % md_inline(box["note"]) if box["note"] else "")
+        + watch_line(box)
         + f'<p class="week__updated">Updated {longdate(last_changed("this-week.yml"))}</p>')
 else:  # "whats-on": the fallback occurrence from What's on
     note = box["note"]
@@ -2491,6 +2505,7 @@ else:  # "whats-on": the fallback occurrence from What's on
         f'<p class="week__date">{longdate(box["date"])} <span class="week__time">{text(time_label(box["time"]))}</span></p>'
         + ('<p class="week__joint">%s</p>' % text(note) if note else "")
         + f'<p class="week__where"><strong>{text(box["venue"])}</strong>{text(box["address"])}</p>'
+        + watch_line(box)
         + '<p class="week__updated">From What’s on</p>')
 
 # A short look-ahead below the Sunday service, linking to the full calendar

@@ -26,6 +26,10 @@ blocks:
     to_confirm: false
     body: |
       About an hour. Please join us for fellowship over tea and coffee afterwards.
+  - heading: Watching from home
+    to_confirm: false
+    body: |
+      Our Sunday service at Kelty Kirk is shown live on Facebook. See [Watch online](watch-online.html) for how to ask to see it.
   - heading: Access and parking
     to_confirm: false
     body: |

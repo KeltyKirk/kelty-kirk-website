@@ -426,6 +426,12 @@ main:focus { outline: none; }
   margin: 0.6rem 0 0;
 }
 
+.week__watch {
+  font-size: var(--step-0);
+  font-weight: 500;
+  margin: 0.9rem 0 0;
+}
+
 .week__updated {
   font-size: 1rem;
   color: var(--muted);

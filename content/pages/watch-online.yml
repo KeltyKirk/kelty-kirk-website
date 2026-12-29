@@ -1,0 +1,34 @@
+title: Watch our Sunday service online
+intro: Our Sunday service at Kelty Kirk is shown live on Facebook at 11am, for anyone who cannot be there in person.
+blocks:
+- _block: text
+  heading: Why you need to ask first
+  to_confirm: false
+  body: |
+    We keep the video private to our church family, so only people we have accepted can see it. Everyone is welcome to ask.
+- _block: text
+  heading: How to ask, the first time only
+  to_confirm: false
+  body: |
+    1. Press **Open our Facebook page** below. Sign in to Facebook if it asks you to.
+    2. Press **Add friend**.
+    3. That is all. We will accept you, at the latest on Sunday morning before the service starts.
+- _block: button
+  label: Open our Facebook page
+  url: https://www.facebook.com/profile.php?id=100087207704817
+- _block: text
+  heading: Watching on a Sunday
+  to_confirm: false
+  body: |
+    Open our Facebook page a few minutes before 11am. The service appears at the top of the page as a live video. Press on it to watch.
+
+    Missed it? The video stays on the page for a month, so you can watch it later.
+
+    Services held at another church, such as joint services, are not shown online.
+- _block: text
+  heading: Need a hand?
+  to_confirm: false
+  body: |
+    Ask a family member or friend to help you set it up, or email us at [{{email}}](mailto:{{email}}) and we will help.
+listed_under: about
+description: How to watch Kelty Kirk's Sunday service live on Facebook, and how to ask to see the video.
