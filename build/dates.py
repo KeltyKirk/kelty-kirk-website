@@ -326,3 +326,42 @@ def runs_on(a, d):
         first = as_date(a["first_date"]) if a.get("first_date") else None
         return monthly_occurrence(d.year, d.month, a["day"], a["week"]) == d and (not first or d >= first)
     return False
+
+
+def with_this_week(activities, week, home_venue=""):
+    """The activities with the This week entry (this-week.yml) in the calendar
+    as the service for its date, so the home page box and the calendar always
+    agree and an editor changes it in one place. On that date it takes the
+    place of every activity ticked "Show in the This week box": a weekly or
+    monthly one gets that date called off, a one-off is left out. The church's own
+    name as the venue counts as no venue, so the calendar shows the church
+    as it does for any other service there. Nothing changes
+    when the entry has no date."""
+    if not (isinstance(week, dict) and week.get("date")):
+        return list(activities)
+    d = as_date(week["date"])
+    out, replaced = [], []
+    for a in activities:
+        if a.get("this_week") and occurrences([a], d, d):
+            replaced.append(a)
+            if a.get("_block") == "one-off":
+                continue
+            a = dict(a, changes=list(a.get("changes") or []) + [{"date": d.isoformat(), "cancelled": True}])
+        out.append(a)
+    venue = str(week.get("venue") or "").strip()
+    address = str(week.get("address") or "").strip()
+    norm = lambda s: re.sub(r"[\s,]+", " ", s).strip().lower()
+    if norm(venue) in ("", norm(home_venue)):
+        venue = address = ""
+    headline = str(week.get("headline") or "").strip()
+    if not headline and week.get("joint_with"):
+        headline = "Joint service with %s" % str(week["joint_with"]).strip()
+    # A one-off (a carol service, say) names the day better than the usual
+    # weekly service does.
+    replaced.sort(key=lambda a: a.get("_block") != "one-off")
+    title = headline or (replaced[0].get("title") if replaced else "") or "Sunday worship"
+    out.append({"_block": "one-off", "title": title, "kind": "worship", "this_week": True,
+                "date": d.isoformat(), "time": week.get("time") or "",
+                "venue": venue, "address": address,
+                "note": re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", str(week.get("note") or "").strip())})
+    return out

@@ -188,7 +188,7 @@ components:
 content:
   - name: this-week
     label: This week
-    description: The box on the home page. Saving publishes it within about a minute. Once this date has passed, the box shows the next service ticked Show in the This week box under What’s on.
+    description: The box on the home page, and the service on that date in the calendar, in place of the usual one there. Saving publishes it within about a minute. Once this date has passed, the box shows the next service ticked Show in the This week box under What’s on.
     type: file
     path: content/this-week.yml
     format: yaml

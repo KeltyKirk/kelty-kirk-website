@@ -3,7 +3,7 @@
 import datetime
 import unittest
 
-from dates import occurrences, parse_time, runs_on
+from dates import occurrences, parse_time, runs_on, with_this_week
 
 D = datetime.date
 
@@ -115,6 +115,38 @@ class RunsOn(unittest.TestCase):
         ]:
             with self.subTest(name):
                 self.assertEqual(runs_on(a, d), expected)
+
+
+class ThisWeek(unittest.TestCase):
+    SUNDAY = {"_block": "weekly", "title": "Sunday worship", "kind": "worship", "this_week": True,
+              "day": "Sunday", "time": "11am"}
+    BOWLS = {"_block": "weekly", "title": "Carpet Bowls", "day": "Sunday", "time": "2pm"}
+    SPAN = (D(2027, 1, 1), D(2027, 1, 10))
+
+    def titles_on(self, acts, d):
+        return [(o["title"], o["time"], o["venue"]) for o in occurrences(acts, d, d)]
+
+    def test_replaces_the_usual_service_on_its_date_only(self):
+        week = {"date": "2027-01-03", "time": "10.30am", "headline": "Joint service", "venue": "Crossgates Church",
+                "address": "21 Church Place"}
+        acts = with_this_week([self.SUNDAY, self.BOWLS], week, "Kelty Kirk")
+        self.assertEqual(self.titles_on(acts, D(2027, 1, 3)),
+                         [("Joint service", "10.30am", "Crossgates Church"), ("Carpet Bowls", "2pm", "")])
+        self.assertEqual(self.titles_on(acts, D(2027, 1, 10))[0], ("Sunday worship", "11am", ""))
+
+    def test_flagged_one_off_on_that_date_is_left_out(self):
+        one_off = {"_block": "one-off", "title": "Carol Service", "this_week": True, "date": "2027-01-03",
+                   "time": "11am"}
+        acts = with_this_week([self.SUNDAY, one_off], {"date": "2027-01-03", "time": "11am"}, "Kelty Kirk")
+        self.assertEqual(self.titles_on(acts, D(2027, 1, 3)), [("Carol Service", "11am", "")])
+
+    def test_own_church_counts_as_no_venue(self):
+        week = {"date": "2027-01-03", "time": "11am", "venue": "Kelty Kirk", "address": "Oakfield Street"}
+        acts = with_this_week([self.SUNDAY], week, "Kelty Kirk")
+        self.assertEqual(self.titles_on(acts, D(2027, 1, 3)), [("Sunday worship", "11am", "")])
+
+    def test_no_date_changes_nothing(self):
+        self.assertEqual(with_this_week([self.SUNDAY], {}, "Kelty Kirk"), [self.SUNDAY])
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ from PIL import Image, ImageOps
 from dates import has_more as has_more_with
 from dates import (KIND_LABELS, WEEK_ORDINALS, WEEKDAYS, add_months, apply_location, apply_series, as_date,
                    drop_bad_map_link, found_sheets, minutes_of, monthly_occurrence, occurrences, parse_time,
-                   resolve_kind, runs_on, series_key, slugify)
+                   resolve_kind, runs_on, series_key, slugify, with_this_week)
 import pick
 from pick import ics_block, ics_calendar, ics_escape
 
@@ -429,6 +429,10 @@ LOCATIONS = dict(zip(LOCATIONS, without_bad_map_links(LOCATIONS.values(), "place
 _RAW_ACTIVITIES = without_bad_map_links([a for a in (load_if_exists("whats-on.yml").get("activities") or [])
                                          if isinstance(a, dict)], "event", "title")
 ACTIVITIES = [apply_location(apply_series(a, SERIES), LOCATIONS) for a in _RAW_ACTIVITIES]
+# The This week entry is the service on its date in the calendar too, in
+# place of the ones ticked for the box, so the two can never disagree.
+_SITE = load("site.yml")
+ACTIVITIES = with_this_week(ACTIVITIES, load_if_exists("this-week.yml"), _SITE.get("name") or "Kelty Kirk")
 
 # Every dated event in each series, for the list of all its dates in the
 # fuller view: (date, time, finishing time), in date order.
